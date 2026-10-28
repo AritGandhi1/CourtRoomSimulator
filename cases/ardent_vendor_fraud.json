@@ -1,0 +1,138 @@
+{
+  "id": "case_ardent",
+  "title": "Ardent Foods Fake-Vendor Fraud",
+  "domain": "corporate",
+  "background_facts": "Ardent Foods Pvt Ltd says its former CFO, Vikram Shetty, approved fourteen invoices worth Rs 1.2 crore from Coastline Traders between 3 and 28 March, that Coastline is a front run by his brother-in-law, and that no goods were ever delivered. Vikram says his deputy approved the invoices under delegated access while he was travelling, and that Coastline did deliver to the Pune depot.",
+  "parties": {
+    "Plaintiff": "Ardent Foods Pvt Ltd",
+    "Defendant": "Vikram"
+  },
+  "claim": "f_diverted",
+  "facts": [
+    {"id": "f_approved", "description": "Vikram's ERP account approved the fourteen Coastline invoices"},
+    {"id": "f_personal", "description": "Vikram personally made the approvals", "exclusive_group": "g_approver"},
+    {"id": "f_delegate", "description": "His deputy Anita made the approvals using delegated access", "exclusive_group": "g_approver"},
+    {"id": "f_shell", "description": "Coastline Traders is a front controlled for Vikram's benefit"},
+    {"id": "f_no_goods", "description": "No goods were delivered against the Coastline invoices", "exclusive_group": "g_goods"},
+    {"id": "f_delivered", "description": "Coastline delivered goods to the Pune depot", "exclusive_group": "g_goods"},
+    {"id": "f_diverted", "description": "Vikram knowingly diverted company money to Coastline Traders",
+     "depends_on": [
+       {"fact": "f_approved", "if_true": 2.0, "if_false": 0.3, "why": "Money only left through his approvals if his account approved the invoices"},
+       {"fact": "f_personal", "if_true": 1.6, "if_false": 0.6, "why": "If he approved them himself he knew what he was paying; if his deputy did, he may not have"},
+       {"fact": "f_shell", "if_true": 3.0, "if_false": 0.3, "why": "Paying a front controlled for his own benefit is the core of a diversion"},
+       {"fact": "f_no_goods", "if_true": 2.5, "if_false": 0.4, "why": "Paying for nothing points to diversion; genuine deliveries point to a real purchase"}
+     ]}
+  ],
+  "witnesses": [
+    {
+      "id": "w_it", "name": "Farah (ERP administrator)", "reliability_score": 0.9, "bias_score": 0.0, "side": "Plaintiff",
+      "hidden_knowledge": "Farah runs the ERP system. The approval log shows all fourteen Coastline invoices approved by user vshetty between 3 and 28 March. The device log shows eleven of those approvals came from Vikram's company laptop over VPN from a hotel IP in Singapore between 10 and 17 March, and three came from the deputy's desktop at the Mumbai office on 21 and 28 March. She exported both logs and signed the certificate.",
+      "statement": "The ERP approval log shows all fourteen Coastline invoices approved by user vshetty in March. The device log shows eleven approvals came from Vikram's own laptop over VPN from Singapore. I exported the logs myself and signed the certificate."
+    },
+    {
+      "id": "w_warehouse", "name": "Suresh (warehouse manager)", "reliability_score": 0.8, "bias_score": 0.2, "side": "Plaintiff",
+      "hidden_knowledge": "Suresh manages the main Mumbai warehouse. No Coastline consignment was ever received there and the goods-received register has no Coastline entries. He never checked the Pune depot, which is run by a different team.",
+      "statement": "No Coastline goods ever arrived. Our goods-received register has no Coastline entries at all.",
+      "concessions": [
+        {"trigger": "clarify", "evidence_id": "e_warehouse", "text": "I should be clear that I only checked the main Mumbai warehouse. I never looked at the Pune depot.", "changes": {"opportunity_to_observe_score": 0.4}}
+      ]
+    },
+    {
+      "id": "w_auditor", "name": "Neha (forensic auditor)", "reliability_score": 0.9, "bias_score": 0.1, "side": "Plaintiff",
+      "hidden_knowledge": "Neha was hired by Ardent's board. She found that the fourteen Coastline invoices carry consecutive numbers, no delivery challans, no transport receipts, and identical round amounts. Ardent's own books record no stock increase matching them.",
+      "statement": "The fourteen Coastline invoices have consecutive numbers and no delivery challans or transport receipts. The books show no matching stock."
+    },
+    {
+      "id": "w_anita", "name": "Anita (deputy finance manager)", "reliability_score": 0.7, "bias_score": 0.5, "side": "Defendant",
+      "hidden_knowledge": "Anita had delegated ERP access. She approved three Coastline invoices herself on 21 and 28 March on Vikram's instruction. The other eleven were approved from Vikram's laptop while he was in Singapore. She could be blamed herself, so she prefers to say she approved them.",
+      "statement": "I approved the Coastline invoices using my delegated access while Vikram was abroad.",
+      "concessions": [
+        {"trigger": "cross", "evidence_id": "e_anita", "text": "Only three of the fourteen were approved by me. The other eleven came from Vikram's own laptop.", "changes": {"opportunity_to_observe_score": 0.3}}
+      ]
+    },
+    {
+      "id": "w_rohan", "name": "Rohan (Coastline director, Vikram's brother-in-law)", "reliability_score": 0.6, "bias_score": 0.8, "side": "Defendant",
+      "hidden_knowledge": "Rohan is Coastline's sole director and Vikram's brother-in-law. Coastline has no warehouse or trucks. He says goods went to the Pune depot but has only unsigned challans he prepared himself. Coastline transferred Rs 80 lakh to the Shetty Family Trust within a week of being paid.",
+      "statement": "Coastline is my business alone and Vikram has no stake in it. We delivered the goods to the Pune depot."
+    },
+    {
+      "id": "w_anon", "name": "Anonymous whistleblower", "reliability_score": 0.2, "bias_score": 0.5, "side": "Plaintiff", "appears_in_court": false,
+      "hidden_knowledge": "Unknown sender of an email to the board. Will not appear.",
+      "statement": "Someone told me the CFO is siphoning money through a fake vendor."
+    }
+  ],
+  "evidence": [
+    {"id": "e_erp_log", "type": "Digital", "description": "ERP approval log: fourteen Coastline invoices approved by user vshetty between 3 and 28 March",
+     "authenticity_score": 0.95, "supports_fact": "f_approved", "source_witness_id": "w_it", "persuasiveness_score": 0.8, "time_elapsed_days": 45, "offered_by": "Plaintiff"},
+    {"id": "e_device_log", "type": "Digital", "description": "Device log: eleven approvals from Vikram's own laptop over VPN from a Singapore hotel IP",
+     "authenticity_score": 0.9, "supports_fact": "f_personal", "source_witness_id": "w_it", "persuasiveness_score": 0.8, "time_elapsed_days": 45, "offered_by": "Plaintiff"},
+    {"id": "e_roc", "type": "Document", "description": "Company registry record: Coastline's sole director is Rohan, Vikram's brother-in-law",
+     "authenticity_score": 0.95, "supports_fact": "f_shell", "custodian": "Registrar of Companies", "persuasiveness_score": 0.6, "time_elapsed_days": 30, "offered_by": "Plaintiff"},
+    {"id": "e_bank_trail", "type": "Document", "description": "Bank trail: Coastline transferred Rs 80 lakh to the Shetty Family Trust within a week of payment",
+     "authenticity_score": 0.9, "supports_fact": "f_shell", "custodian": "Bank, produced under court summons", "persuasiveness_score": 0.9, "time_elapsed_days": 30, "offered_by": "Plaintiff"},
+    {"id": "e_grn", "type": "Document", "description": "Goods-received register: no Coastline entries at the main warehouse",
+     "authenticity_score": 0.85, "supports_fact": "f_no_goods", "source_witness_id": "w_warehouse", "persuasiveness_score": 0.6, "time_elapsed_days": 40, "offered_by": "Plaintiff"},
+    {"id": "e_warehouse", "type": "Testimony", "description": "Suresh: no Coastline goods ever arrived",
+     "authenticity_score": 1.0, "supports_fact": "f_no_goods", "source_witness_id": "w_warehouse", "persuasiveness_score": 0.7, "time_elapsed_days": 40, "offered_by": "Plaintiff"},
+    {"id": "e_audit", "type": "Document", "description": "Forensic audit report: consecutive invoice numbers, no delivery challans, no matching stock",
+     "authenticity_score": 0.9, "supports_fact": "f_no_goods", "source_witness_id": "w_auditor", "persuasiveness_score": 0.85, "time_elapsed_days": 20, "offered_by": "Plaintiff"},
+    {"id": "e_whatsapp", "type": "Document", "description": "Uncertified screenshot of a WhatsApp chat in which Vikram tells Rohan to send the usual seventy percent",
+     "authenticity_score": 0.35, "supports_fact": "f_diverted", "custodian": "Ardent's HR department", "persuasiveness_score": 0.95, "time_elapsed_days": 35, "has_certificate": false, "offered_by": "Plaintiff"},
+    {"id": "e_whistle", "type": "Testimony", "description": "Anonymous whistleblower email: the CFO is siphoning money",
+     "authenticity_score": 1.0, "supports_fact": "f_diverted", "source_witness_id": "w_anon", "persuasiveness_score": 0.8, "time_elapsed_days": 50, "first_hand": false, "offered_by": "Plaintiff"},
+    {"id": "e_credit", "type": "Document", "description": "Credit bureau report showing Vikram had large overdue personal loans, pulled without his consent",
+     "authenticity_score": 0.9, "supports_fact": "f_diverted", "custodian": "Credit bureau", "persuasiveness_score": 0.7, "time_elapsed_days": 25, "lawfully_obtained": false, "offered_by": "Plaintiff"},
+    {"id": "e_counsel_memo", "type": "Document", "description": "Company counsel's legal memo assessing Vikram's liability",
+     "authenticity_score": 1.0, "supports_fact": "f_diverted", "custodian": "Ardent legal department", "persuasiveness_score": 0.5, "time_elapsed_days": 10, "privileged": true, "offered_by": "Plaintiff"},
+    {"id": "e_travel", "type": "Document", "description": "Travel desk record: Vikram was in Singapore from 10 to 17 March, which shows where he was but not who used his login",
+     "authenticity_score": 0.9, "supports_fact": "f_delegate", "custodian": "Ardent travel desk", "persuasiveness_score": 0.5, "time_elapsed_days": 45, "opportunity_to_observe_score": 0.4, "offered_by": "Defendant"},
+    {"id": "e_anita", "type": "Testimony", "description": "Anita: I approved the Coastline invoices using delegated access while Vikram was abroad",
+     "authenticity_score": 1.0, "supports_fact": "f_delegate", "source_witness_id": "w_anita", "persuasiveness_score": 0.75, "time_elapsed_days": 45, "opportunity_to_observe_score": 0.9, "offered_by": "Defendant"},
+    {"id": "e_rohan", "type": "Testimony", "description": "Rohan: Coastline delivered goods to the Pune depot and Vikram has no stake in it",
+     "authenticity_score": 1.0, "supports_fact": "f_delivered", "contradicts_fact": "f_shell", "source_witness_id": "w_rohan", "persuasiveness_score": 0.6, "time_elapsed_days": 40, "offered_by": "Defendant"},
+    {"id": "e_challans", "type": "Document", "description": "Unsigned delivery challans for the Pune depot prepared by Coastline",
+     "authenticity_score": 0.3, "supports_fact": "f_delivered", "source_witness_id": "w_rohan", "persuasiveness_score": 0.7, "time_elapsed_days": 40, "offered_by": "Defendant"}
+  ],
+  "arguments": [
+    {"id": "p1", "side": "Plaintiff", "claim": "Vikram personally approved payments to a company secretly run for his benefit",
+     "supported_by_evidence_ids": ["e_erp_log", "e_device_log", "e_roc", "e_bank_trail"], "fact_ids": ["f_approved", "f_personal", "f_shell"],
+     "legal_issue": "officer of a company dishonestly approves payments to a related party for his own benefit fraud"},
+    {"id": "p2", "side": "Plaintiff", "claim": "Coastline was a sham vendor that delivered nothing",
+     "supported_by_evidence_ids": ["e_grn", "e_warehouse", "e_audit"], "fact_ids": ["f_no_goods"],
+     "legal_issue": "fictitious invoices for goods never delivered cheating and false accounts"},
+    {"id": "p3", "side": "Plaintiff", "claim": "Vikram's own messages show he took a share of the payments",
+     "supported_by_evidence_ids": ["e_whatsapp"], "fact_ids": ["f_diverted"],
+     "legal_issue": "electronic message showing dishonest receipt of company money"},
+    {"id": "p4", "side": "Plaintiff", "claim": "Vikram was in heavy debt and had a motive to take money",
+     "supported_by_evidence_ids": ["e_credit", "e_whistle"], "fact_ids": ["f_diverted"],
+     "legal_issue": "motive financial distress dishonest intention"},
+    {"id": "d1", "side": "Defendant", "claim": "His deputy approved the invoices under delegated access while he was abroad",
+     "supported_by_evidence_ids": ["e_travel", "e_anita"], "fact_ids": ["f_delegate"],
+     "legal_issue": "officer not liable for acts of a subordinate under delegated authority without his knowledge"},
+    {"id": "d2", "side": "Defendant", "claim": "Coastline genuinely delivered goods to the Pune depot",
+     "supported_by_evidence_ids": ["e_rohan", "e_challans"], "fact_ids": ["f_delivered"],
+     "legal_issue": "genuine commercial transaction goods delivered no dishonest intention"}
+  ],
+  "setting_rules": [
+    {"id": "rule_ardent_fin_4", "kind": "setting_rule", "act": "Ardent Foods Delegation of Financial Powers (fictional)", "section": "Rule 4",
+     "text": "An officer who approves payments, or allows payments to be approved under his credentials, remains responsible for them, and must declare any interest of a relative in a vendor before approving its invoices.",
+     "elements": ["f_approved", "f_shell"], "favours": null},
+    {"id": "rule_ardent_proc_9", "kind": "setting_rule", "act": "Ardent Foods Procurement Policy (fictional)", "section": "Clause 9",
+     "text": "No vendor invoice may be paid unless a signed goods-received note or delivery challan matches it; payment for goods not received is a breach of duty by the approving officer.",
+     "elements": ["f_no_goods", "f_approved"], "favours": null}
+  ],
+  "precedents": [
+    {"id": "prec_meridian_2018", "kind": "fictional_case", "act": "High Court of Veridia (fictional)", "section": "Meridian Mills v. Sarin (2018)",
+     "text": "A finance officer who pays a vendor controlled by his relative, without declaring the interest, is presumed to have acted for his own benefit unless he shows the transaction was genuine and at arm's length.",
+     "favours": "Plaintiff"},
+    {"id": "prec_kestrel_2020", "kind": "fictional_case", "act": "High Court of Veridia (fictional)", "section": "Kestrel Foods v. Banerjee (2020)",
+     "text": "An officer is not personally liable for payments approved by a subordinate under genuine delegated authority, without his knowledge or instruction, while he was away.",
+     "favours": "Defendant"},
+    {"id": "prec_tamarind_2019", "kind": "fictional_case", "act": "High Court of Veridia (fictional)", "section": "Tamarind Exports v. Oberoi (2019)",
+     "text": "Invoices with consecutive numbers, round amounts and no delivery documents, paid to a vendor with no premises, are strong evidence that no goods were supplied.",
+     "favours": "Plaintiff"},
+    {"id": "prec_saffron_2021", "kind": "fictional_case", "act": "High Court of Veridia (fictional)", "section": "Saffron Retail v. Kaur (2021)",
+     "text": "Where the vendor produces delivery records from a second site that the buyer's witnesses never checked, the buyer must show that site also received nothing before non-delivery is proved.",
+     "favours": "Defendant"}
+  ]
+}

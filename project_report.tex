@@ -1,0 +1,66 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\title{\textbf{Legal Evidence and Judicial-Reasoning Simulator} \\ \large Phase 1: Knowledge Base and RAG Pipeline Development}
+\author{Artificial Intelligence Project - Group 1}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report details the foundational Phase 1 development of the Legal Evidence and Judicial-Reasoning Simulator. To support evidence-based reasoning, adversarial argumentation, and citation-grounded recommendations, a robust Dual-Corpus Retrieval-Augmented Generation (RAG) system was constructed. This document outlines the data acquisition, heuristic classification, statutory integration, and vector embedding processes that serve as the knowledge backbone for the upcoming simulator modules.
+\end{abstract}
+
+\section{Introduction}
+The objective of this project is to develop a controlled environment for studying evidence-based reasoning and explainable decision-making in legal disputes. Rather than relying entirely on Large Language Model (LLM) parametric memory---which often results in hallucinations and invalid legal citations---a deterministic knowledge base of Indian Supreme Court precedents and statutory Bare Acts was engineered.
+
+\section{Data Acquisition and Normalization}
+The initial corpus consisted of Supreme Court judgments spanning the years 2000 to 2025. The raw PDF files were normalized into structured JSON arrays, where each element represented a discrete paragraph with extracted metadata (e.g., cited statutes, year, and case ID). 
+
+\section{Domain Classification and Filtering}
+To specialize the reasoning agents, a heuristic classification engine was developed to categorize the massive corpus into distinct legal domains. The engine utilized regex-based pattern matching on the extracted \texttt{statutes} array.
+
+\begin{itemize}
+    \item \textbf{Constitutional Law:} Matched keywords including Article 32, 226, Habeas Corpus, etc.
+    \item \textbf{Corporate \& Arbitration:} Matched the Companies Act, IBC, Arbitration Act, etc.
+    \item \textbf{Taxation:} Matched the Income Tax Act, Customs Act, GST Act, etc.
+\end{itemize}
+
+\section{Statutory Law Integration (Dual-Corpus RAG)}
+A legal reasoning simulator requires strict adherence to statutory rules. We established a statutory corpus by scraping and downloading the canonical ''Entire Act'' texts for 8 major Indian laws (e.g., Income Tax Act 1961, Companies Act 2013). 
+Custom LangChain Document Loaders (\texttt{StatutoryCorpusLoader} and \texttt{CaseLawCorpusLoader}) were engineered to chunk the laws strictly by \textit{Section/Article}, ensuring semantic integrity.
+
+\section{Vector Database Construction and Metrics}
+The final phase involved embedding the processed documents into a local ChromaDB vector database using the \texttt{all-MiniLM-L6-v2} embedding model. The system operates on a multi-hop retrieval architecture, capable of fetching the statutory rule and the corresponding judicial interpretation.
+
+\subsection{Final System Metrics}
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Metric} & \textbf{Count / Value} \\ \midrule
+Total Raw Cases Audited & 21,228 \\
+Filtered Constitutional Cases & 8,317 \\
+Filtered Corporate \& Arbitration Cases & 2,660 \\
+Filtered Taxation Cases & 2,489 \\
+Canonical Bare Acts Ingested & 8 \\
+Statutory Section Embeddings (Chunks) & 12,619 \\
+Case Law Paragraph Embeddings (Chunks) & 93,305 \\
+\textbf{Total Embedded Vector Documents} & \textbf{105,924} \\ \bottomrule
+\end{tabular}
+\caption{Data Pipeline and Vector Ingestion Metrics}
+\end{table}
+
+\section{Conclusion}
+The underlying knowledge infrastructure is fully operational. The vector database successfully retrieves relevant case law and statutory rules with sub-second latency. This infrastructure will now serve as the precedent and rule discovery engine for the search, planning, and multi-agent Generative AI modules required by the simulator.
+
+\end{document}
+

@@ -1,0 +1,87 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray},
+    keywordstyle=\color{blue},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\title{\textbf{Progress Report: Legal Evidence and Judicial-Reasoning Simulator} \\ \large Focus: Module 1 Completion (Search, CSP, and Minimax)}
+\author{Artificial Intelligence Project - Group 1}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report details the implementation logic of the Python modules developed today. The focus of the development was successfully validating the Retrieval-Augmented Generation (RAG) vector database and fully completing the requirements for ''Module 1: Search and Constraint Satisfaction.'' 
+\end{abstract}
+
+\section{Overview of Developed Modules}
+Four primary Python scripts were developed today. Together, they establish the graphical representation of legal disputes, automate constraint-based evidence filtering, and execute adversarial search for argument selection.
+
+\section{1. Vector Retrieval Validation (\texttt{test\_retrieval.py})}
+\textbf{Objective:} To prove that the ChromaDB infrastructure successfully acts as the ''Search Algorithm'' required by Module 1 to retrieve precedents. \\
+\textbf{Detailed Logic:}
+\begin{itemize}
+    \item \textbf{Initialization:} Loads the local HuggingFace embedding model (\texttt{all-MiniLM-L6-v2}) and connects to the \texttt{chroma\_db} directory.
+    \item \textbf{Query Execution:} Iterates through a list of test questions (e.g., regarding Section 138 of the Negotiable Instruments Act).
+    \item \textbf{Result Parsing:} Performs a $K=4$ similarity search and parses the metadata to distinguish between Statutory Laws and Case Laws, successfully verifying that the system maps plain-text queries to specific Supreme Court precedents.
+\end{itemize}
+
+\section{2. Fictional Dispute Graph (\texttt{dispute\_schema.py})}
+\textbf{Objective:} To represent disputes using interconnected evidence, precedent, legal-rule, and argument graphs. \\
+\textbf{Detailed Logic:}
+\begin{itemize}
+    \item \textbf{Data Structures:} Utilizes Python \texttt{dataclasses} to define \texttt{Witness}, \texttt{Evidence}, \texttt{Argument}, and \texttt{FictionalDispute}.
+    \item \textbf{Evidence Attributes:} Tracks \texttt{is\_admissible}, \texttt{authenticity\_score}, and \texttt{persuasiveness\_score}.
+    \item \textbf{Argument Mapping:} Arguments maintain lists of supporting \texttt{evidence\_ids} and \texttt{precedent\_ids} (linking to ChromaDB). They also contain a \texttt{counters\_argument\_id} for adversarial tracking.
+    \item \textbf{Mermaid Graph Generator:} Contains a \texttt{generate\_mermaid\_graph()} function that dynamically generates a topological Markdown graph (Mermaid.js) of the dispute state, establishing visual nodes for evidence and directional edges for logical support.
+\end{itemize}
+
+\section{3. Admissibility Constraint Satisfaction (\texttt{judge\_agent.py})}
+\textbf{Objective:} To formulate evidence admissibility as a Constraint Satisfaction Problem (CSP). \\
+\textbf{Detailed Logic:}
+The \texttt{AdmissibilityCSP} class operates as a strict filter.
+\begin{itemize}
+    \item \textbf{Variables \& Domain:} Variables are Evidence items ($E_n$). The domain is boolean (Admissible/Inadmissible).
+    \item \textbf{Relevance Constraint:} Evaluates whether $E_n$ has a non-null \texttt{supports\_fact} or \texttt{contradicts\_fact} property.
+    \item \textbf{Authenticity Constraint:} Enforces that Physical/Digital evidence possesses an authenticity score $\ge 0.4$.
+    \item \textbf{Hearsay Constraint:} If $E_n$ is Testimony, the system looks up the corresponding Witness node. If the witness \texttt{reliability\_score} is $< 0.3$, the constraint fails.
+    \item \textbf{Privilege Constraint:} Applies a keyword matching heuristic on document descriptions to block attorney-client privileged information.
+\end{itemize}
+
+\section{4. Adversarial Search \& Minimax (\texttt{adversarial\_search.py})}
+\textbf{Objective:} To model competing reasoning using an adversarial zero-sum game and categorize evidence types. \\
+\textbf{Detailed Logic:}
+\begin{itemize}
+    \item \textbf{Evidence Categorization:} A function intersects the CSP Admissibility verdict with the Persuasiveness score to sort evidence into four sets: \textit{Golden} (Admissible \& Persuasive), \textit{Weak} (Admissible but Weak), \textit{Tragic} (Inadmissible but Persuasive), and \textit{Junk}.
+    \item \textbf{Minimax State Evaluation:} The \texttt{evaluate\_state} function computes a heuristic score. It sums the persuasiveness of the Plaintiff's played arguments and subtracts the Defendant's. A $2.0x$ multiplier penalty is applied if the Defendant plays an argument that explicitly \texttt{counters} the Plaintiff's argument.
+    \item \textbf{Minimax Tree Search:} A recursive \texttt{minimax()} function explores the argument tree up to depth $D$. At each node, the Maximizer (Plaintiff) selects the argument yielding the highest heuristic score, assuming the Minimizer (Defendant) will subsequently select the argument that drops the score the lowest.
+    \item \textbf{Pruning:} Only arguments composed entirely of \textit{Admissible} evidence (verified by the CSP) are loaded into the valid move pool.
+\end{itemize}
+
+\end{document}
+

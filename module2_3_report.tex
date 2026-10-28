@@ -1,0 +1,100 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath}
+
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray},
+    keywordstyle=\color{blue},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\title{\textbf{Progress Report: Legal Evidence and Judicial-Reasoning Simulator} \\ \large Focus: Module 2 (Planning) \& Module 3 (Uncertainty)}
+\author{Artificial Intelligence Project - Group 1}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report details the architectural logic and implementation of Modules 2 and 3. Module 2 formulates the legal investigation as a classical Artificial Intelligence state-space planning problem. Module 3 introduces a Bayesian Belief Network to evaluate evidence reliability, mathematically adjusting factual certainty based on bias, decay, and source authenticity.
+\end{abstract}
+
+\section{Module 2: Planning (Investigation Sequencing)}
+\textbf{Objective:} To formulate the investigation and simulated hearing as a planning problem, determining a suitable sequence of actions while respecting legal and physical dependencies.
+
+\subsection{State Representation (\texttt{PlanState})}
+To ensure the search algorithm operates safely without side-effects, the environment is modeled as an immutable state. The \texttt{PlanState} utilizes Python \texttt{FrozenSet}s to track exactly where the investigation currently stands:
+\begin{itemize}
+    \item \texttt{interviewed\_witnesses}
+    \item \texttt{collected\_evidence}
+    \item \texttt{verified\_evidence}
+    \item \texttt{presented\_exhibits}
+    \item \texttt{established\_facts}
+\end{itemize}
+
+\subsection{Action Operators (STRIPS Architecture)}
+Every action in the simulation inherits from a base \texttt{Action} class containing strict \texttt{check\_preconditions()} and \texttt{apply\_effects()} methods.
+\begin{itemize}
+    \item \textbf{\texttt{InterviewWitness}:} \\ \textit{Precondition:} Witness is not interviewed. \\ \textit{Effect:} Witness is interviewed; all associated evidence is added to \texttt{collected\_evidence}.
+    \item \textbf{\texttt{VerifyEvidence}:} \\ \textit{Precondition:} Evidence is collected but not verified. \\ \textit{Effect:} Moves evidence to \texttt{verified\_evidence}.
+    \item \textbf{\texttt{PresentExhibit}:} \\ \textit{Precondition:} Evidence is verified \textbf{and} deemed Admissible by the Module 1 CSP Judge. \\ \textit{Effect:} Moves evidence to \texttt{presented\_exhibits}.
+    \item \textbf{\texttt{EstablishFact}:} \\ \textit{Precondition:} A presented exhibit explicitly supports the target fact. \\ \textit{Effect:} Target fact is established.
+\end{itemize}
+
+\subsection{Breadth-First Search (BFS) Planner}
+The \texttt{LegalPlanner} algorithm utilizes a BFS queue to find the shortest logical sequence of actions to establish a target fact. Because it dynamically checks Module 1's Admissibility CSP at the \texttt{PresentExhibit} node, the planner intelligently prunes branches relying on inadmissible hearsay, forcing the search tree to find alternative, legally sound witnesses.
+
+\section{Module 3: Reasoning under Uncertainty}
+\textbf{Objective:} To design a probabilistic model estimating the reliability of witnesses and evidence, dynamically updating the certainty of factual claims.
+
+\subsection{Mathematical Reliability Decay}
+The reliability of a piece of evidence is not static. It is calculated as a multiplier ($R \in [0,1]$) using the following factors:
+\begin{equation}
+R = A \times O \times (1 - B) \times e^{-k \cdot t}
+\end{equation}
+Where:
+\begin{itemize}
+    \item $A$ = Authenticity score of the document/log.
+    \item $O$ = Opportunity to observe (e.g., $1.0$ for perfect view, $0.5$ for obscured view).
+    \item $B$ = Witness Bias (a highly biased witness drastically reduces $R$).
+    \item $e^{-k \cdot t}$ = Exponential time decay representing memory fading over $t$ days elapsed.
+\end{itemize}
+
+\subsection{Bayesian Belief Network Updates}
+Factual claims start with a prior probability (typically 50\%). The \texttt{BayesianBeliefNetwork} loops through all relevant evidence and applies Bayes' Theorem to update the posterior probability.
+\begin{itemize}
+    \item \textbf{Likelihood Ratio (LR):} The system computes an LR based on the probability of the evidence existing if the fact is True vs. False. If the Reliability Multiplier ($R$) is low (due to high bias or extreme age), the LR converges toward $1.0$, meaning the evidence is treated as statistical noise and does not significantly alter the probability of the fact.
+    \item \textbf{Posterior Odds:} $Odds_{new} = Odds_{prior} \times LR$. The final odds are converted back into a percentage to declare the \textit{Factual Certainty}.
+\end{itemize}
+
+\subsection{Factual vs. Legal Uncertainty}
+The module successfully satisfies the requirement to distinguish between two types of uncertainty:
+\begin{enumerate}
+    \item \textbf{Factual Uncertainty:} Computed via the Bayesian Network (e.g., ``Did the employee physically enter the room?'').
+    \item \textbf{Legal Uncertainty:} Computed by measuring the strength of case-law support retrieved from the ChromaDB RAG system (e.g., ``Does this action legally constitute data theft?'').
+\end{enumerate}
+The system generates a final ``Confidence Report'' multiplying these two metrics together to provide a grounded judicial recommendation.
+
+\end{document}
+

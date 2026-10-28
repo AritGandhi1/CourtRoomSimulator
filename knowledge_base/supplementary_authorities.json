@@ -1,0 +1,125 @@
+{
+  "_note": "Plain-language summaries written for this project to fill gap C2 (the ChromaDB corpus has no IT Act or Evidence Act). They are NOT the official text. Check each section against indiacode.nic.in before quoting it in a report. Section numbers for the Bharatiya Sakshya Adhiniyam 2023 (BSA) are given with the old Indian Evidence Act 1872 (IEA) equivalent.",
+  "authorities": [
+    {
+      "id": "itact_s43",
+      "kind": "statute",
+      "act": "Information Technology Act, 2000",
+      "section": "Section 43",
+      "domain": "cyber",
+      "text": "Penalty and compensation for damage to a computer or computer system. A person who, without permission of the owner or person in charge, accesses a computer system or network, or downloads, copies or extracts any data or information from it (clause b), or introduces a virus, damages, disrupts or denies access, is liable to pay damages by way of compensation to the person affected. Covers unauthorised access and unauthorised downloading or copying of an employer's data."
+    },
+    {
+      "id": "itact_s43a",
+      "kind": "statute",
+      "act": "Information Technology Act, 2000",
+      "section": "Section 43A",
+      "domain": "cyber",
+      "text": "Compensation for failure to protect data. A body corporate that possesses or handles sensitive personal data in a computer resource and is negligent in implementing and maintaining reasonable security practices, causing wrongful loss or wrongful gain, is liable to pay compensation to the person affected."
+    },
+    {
+      "id": "itact_s66",
+      "kind": "statute",
+      "act": "Information Technology Act, 2000",
+      "section": "Section 66",
+      "domain": "cyber",
+      "text": "Computer related offences. If any person, dishonestly or fraudulently, does any act referred to in Section 43 (such as unauthorised access or downloading or copying data), it is a criminal offence punishable with imprisonment up to three years, or fine up to five lakh rupees, or both. Requires a dishonest or fraudulent intent to cause wrongful loss."
+    },
+    {
+      "id": "itact_s66c",
+      "kind": "statute",
+      "act": "Information Technology Act, 2000",
+      "section": "Section 66C",
+      "domain": "cyber",
+      "text": "Identity theft. Whoever fraudulently or dishonestly makes use of the electronic signature, password or any other unique identification feature of any other person is punishable with imprisonment up to three years and fine up to one lakh rupees. Relevant where an account or password is said to have been used by someone other than its owner."
+    },
+    {
+      "id": "itact_s72a",
+      "kind": "statute",
+      "act": "Information Technology Act, 2000",
+      "section": "Section 72A",
+      "domain": "cyber",
+      "text": "Punishment for disclosure of information in breach of lawful contract. A person who, while providing services under a lawful contract, has secured access to material containing personal information and, with intent to cause wrongful loss or gain, discloses it without consent or in breach of the contract, is punishable with imprisonment up to three years, or fine up to five lakh rupees, or both. Relevant to confidential data disclosed to a competitor."
+    },
+    {
+      "id": "bsa_s3",
+      "kind": "statute",
+      "act": "Bharatiya Sakshya Adhiniyam, 2023",
+      "section": "Section 3 (IEA s.5)",
+      "domain": "evidence",
+      "text": "Evidence may be given of facts in issue and relevant facts. Evidence may be given in any suit or proceeding of the existence or non-existence of every fact in issue and of such other facts as are declared to be relevant, and of no others. Basis of the relevance requirement for admissibility."
+    },
+    {
+      "id": "bsa_s54",
+      "kind": "statute",
+      "act": "Bharatiya Sakshya Adhiniyam, 2023",
+      "section": "Section 54 (IEA s.59)",
+      "domain": "evidence",
+      "text": "Proof of facts by oral evidence. All facts, except the contents of documents or electronic records, may be proved by oral evidence. A witness describing what an email or document said is not proof of its contents; the document itself must be proved."
+    },
+    {
+      "id": "bsa_s55",
+      "kind": "statute",
+      "act": "Bharatiya Sakshya Adhiniyam, 2023",
+      "section": "Section 55 (IEA s.60)",
+      "domain": "evidence",
+      "text": "Oral evidence must be direct. If it refers to a fact which could be seen or heard, it must be the evidence of a witness who says he saw or heard it. Evidence of what someone else said happened, such as an anonymous tip or a rumour, is hearsay and is not direct oral evidence."
+    },
+    {
+      "id": "bsa_s61",
+      "kind": "statute",
+      "act": "Bharatiya Sakshya Adhiniyam, 2023",
+      "section": "Section 61",
+      "domain": "evidence",
+      "text": "Electronic or digital record. Nothing in the Adhiniyam shall apply to deny the admissibility of an electronic or digital record in evidence on the ground that it is an electronic or digital record; such a record has the same legal effect as other documents, subject to Section 63. Server logs, VPN logs, CCTV recordings and emails are electronic records."
+    },
+    {
+      "id": "bsa_s63",
+      "kind": "statute",
+      "act": "Bharatiya Sakshya Adhiniyam, 2023",
+      "section": "Section 63 (IEA s.65B)",
+      "domain": "evidence",
+      "text": "Admissibility of electronic records. Information in an electronic record printed or copied as a computer output is admissible as a document if the conditions of the section are satisfied, shown by a certificate identifying the record and the device that produced it, signed by a person in charge of the computer or device and an expert. An uncertified screenshot or printout of an email does not satisfy the section and its authenticity is not established."
+    },
+    {
+      "id": "bsa_s104",
+      "kind": "statute",
+      "act": "Bharatiya Sakshya Adhiniyam, 2023",
+      "section": "Section 104 (IEA s.101)",
+      "domain": "evidence",
+      "text": "Burden of proof. Whoever desires any court to give judgment as to any legal right or liability dependent on the existence of facts which he asserts must prove that those facts exist. The party alleging the leak or the unauthorised download carries the burden of proving it."
+    },
+    {
+      "id": "bsa_s132",
+      "kind": "statute",
+      "act": "Bharatiya Sakshya Adhiniyam, 2023",
+      "section": "Section 132 (IEA s.126)",
+      "domain": "evidence",
+      "text": "Professional communications. No advocate shall be permitted to disclose any communication made to him in the course of and for the purpose of his professional employment by or on behalf of his client, or any advice given to the client, without the client's express consent. A lawyer's or company attorney's legal memo to the client is privileged."
+    },
+    {
+      "id": "bsa_s158",
+      "kind": "statute",
+      "act": "Bharatiya Sakshya Adhiniyam, 2023",
+      "section": "Section 158 (IEA s.155)",
+      "domain": "evidence",
+      "text": "Impeaching the credit of a witness. The credit of a witness may be impeached by the adverse party by evidence that the witness is unworthy of credit, has been bribed or has a personal interest, or by proof of former statements inconsistent with the evidence now given. Bias, rivalry or friendship with a party are grounds to test credibility in cross-examination."
+    },
+    {
+      "id": "sc_anvar_2014",
+      "kind": "case",
+      "act": "Supreme Court of India",
+      "section": "Anvar P.V. v. P.K. Basheer, (2014) 10 SCC 473",
+      "domain": "evidence",
+      "text": "Secondary evidence of an electronic record, such as a CD, printout or copy, is admissible only if accompanied by the certificate required by the electronic-records provision (then Section 65B of the Evidence Act). Without the certificate, the copy of the electronic record cannot be admitted, and oral evidence cannot substitute for it."
+    },
+    {
+      "id": "sc_arjun_2020",
+      "kind": "case",
+      "act": "Supreme Court of India",
+      "section": "Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal, (2020) 7 SCC 1",
+      "domain": "evidence",
+      "text": "A three-judge bench reaffirmed that the certificate for electronic records is a condition precedent to the admissibility of secondary evidence of an electronic record, and that the certificate can be produced at any stage of the trial. Logs and digital records offered by a party must be certified by the person in charge of the system."
+    }
+  ]
+}
