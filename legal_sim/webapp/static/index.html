@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courtroom Simulator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f3ead8'/%3E%3Cpath d='M32 12v38M18 50h28M14 22h36M20 22l-8 16h16zM44 22l-8 16h16z' stroke='%238a6a3a' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" class="brand-icon" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f3ead8"/><path d="M32 12v38M18 50h28M14 22h36M20 22l-8 16h16zM44 22l-8 16h16z" stroke="#8a6a3a" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>
+    <div>
+      <div class="brand-name">Courtroom Simulator</div>
+      <div class="case-title" id="caseTitle">No hearing loaded</div>
+    </div>
+  </div>
+  <nav class="page-tabs" aria-label="Views">
+    <button class="page-tab active" data-page="courtroom">Courtroom</button>
+    <button class="page-tab" data-page="explain">Explanations</button>
+    <button class="page-tab" data-page="graph">Dispute graph</button>
+    <button class="page-tab" data-page="people">People &amp; exhibits</button>
+  </nav>
+  <div class="top-actions">
+    <button class="btn primary" id="btnNew" title="Upload a case JSON or pick one, and run the simulator">New hearing</button>
+    <label class="replay">Replay
+      <select id="runSelect" title="Replay a finished run"></select>
+    </label>
+    <button class="btn" id="btnCast" title="Choose a voice for each person">Cast &amp; voices</button>
+    <button class="btn toggle" id="btnGraph" aria-pressed="false" title="Show the belief graph (G)">Live graph</button>
+    <button class="btn icon" id="btnHelp" title="Keyboard shortcuts" aria-label="Help">?</button>
+  </div>
+</header>
+
+<div class="voice-tip hidden" id="voiceTip"></div>
+
+<div class="mini-player hidden" id="miniPlayer">
+  <div class="mini-pic" id="miniPic"></div>
+  <div class="mini-body"><div><b id="miniWho"></b> <span class="muted small" id="miniPos"></span></div><div class="mini-text" id="miniText"></div></div>
+  <div class="mini-btns">
+    <button class="btn icon" id="miniPrev" aria-label="Previous line"><svg viewBox="0 0 24 24"><path d="M18 5v14L8 12zM6 5h2v14H6z"/></svg></button>
+    <button class="btn play small-play" id="miniPlay" aria-label="Play or pause"></button>
+    <button class="btn icon" id="miniNext" aria-label="Next line"><svg viewBox="0 0 24 24"><path d="M6 5v14l10-7zM16 5h2v14h-2z"/></svg></button>
+  </div>
+</div>
+
+<main class="layout page" id="page-courtroom">
+  <section class="left">
+    <div class="stage-wrap" id="stageWrap">
+      <div class="stage lights-off" id="stage">
+        <svg class="room" id="room" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="stations" id="stations"></div>
+        <div class="dim" id="dim"></div>
+        <svg class="lights" id="lights" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="plates" id="plates"></div>
+        <div class="phase-splash hidden" id="phaseSplash"><div class="ps-step" id="psStep"></div><div class="ps-name" id="psName"></div><div class="ps-desc" id="psDesc"></div></div>
+        <div class="start-card" id="startCard">
+          <div class="sc-rise">All rise</div>
+          <div class="sc-title" id="scTitle">Load a hearing</div>
+          <div class="sc-parties" id="scParties"></div>
+          <button class="btn primary big" id="btnBegin">Begin hearing</button>
+          <div class="sc-note" id="scNote"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="caption card" id="caption">
+      <div class="cap-portrait" id="capPortrait"></div>
+      <div class="cap-body">
+        <div class="cap-head"><span class="cap-name" id="capName">&nbsp;</span><span class="cap-role" id="capRole"></span><span class="cap-tag" id="capTag"></span></div>
+        <div class="cap-text" id="capText">Press <b>Begin hearing</b> to start. Each person speaks in their own voice.</div>
+        <div class="cap-cites" id="capCites"></div>
+      </div>
+    </div>
+
+    <div class="controls card">
+      <div class="ctl-buttons">
+        <button class="btn icon" id="btnPrevPhase" title="Previous phase (Shift+Left)" aria-label="Previous phase"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+        <button class="btn icon" id="btnPrev" title="Previous line (Left)" aria-label="Previous line"><svg viewBox="0 0 24 24"><path d="M18 5v14L8 12zM6 5h2v14H6z" transform="translate(0 0)"/></svg></button>
+        <button class="btn play" id="btnPlay" title="Play / pause (Space)" aria-label="Play"><svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="btn icon" id="btnNext" title="Next line (Right)" aria-label="Next line"><svg viewBox="0 0 24 24"><path d="M6 5v14l10-7zM16 5h2v14h-2z"/></svg></button>
+        <button class="btn icon" id="btnNextPhase" title="Next phase (Shift+Right)" aria-label="Next phase"><svg viewBox="0 0 24 24"><path d="M4 5v14l10-7zM16 5h2v14h-2z"/></svg></button>
+      </div>
+      <div class="seek">
+        <input type="range" id="seek" min="0" max="0" value="0" aria-label="Seek to line">
+        <div class="seek-label" id="seekLabel">Line 0 of 0</div>
+      </div>
+      <div class="ctl-options">
+        <label title="Speaking speed">Speed
+          <select id="speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.6">1.6×</option></select>
+        </label>
+        <label class="switch" title="Speak the lines aloud (M)"><input type="checkbox" id="optVoice" checked><span>Voice</span></label>
+        <label class="switch" title="The court clerk reads the court record notes (evidence admitted, beliefs)"><input type="checkbox" id="optNotes" checked><span>Read notes</span></label>
+        <label class="switch" title="Stop after every line and wait for you"><input type="checkbox" id="optStep"><span>Step by step</span></label>
+        <label class="switch" title="Pause when a phase ends"><input type="checkbox" id="optPhasePause"><span>Pause at phases</span></label>
+        <label class="switch" title="Gavel and room sounds"><input type="checkbox" id="optSfx" checked><span>Sounds</span></label>
+      </div>
+    </div>
+
+    <div class="timeline card" id="timelineCard">
+      <div class="card-head"><h3>Phase timeline</h3><span class="muted small">Click a phase or a marker to jump there</span></div>
+      <div class="timeline-bar" id="timeline"></div>
+      <div class="timeline-legend">
+        <span><i class="mk admitted"></i>Exhibit admitted</span><span><i class="mk excluded"></i>Excluded</span>
+        <span><i class="mk impeached"></i>Witness impeached / clarified</span><span><i class="mk objection"></i>Objection</span>
+      </div>
+    </div>
+
+    <div class="graph card hidden" id="graphCard">
+      <div class="card-head">
+        <h3>Belief in each fact over the hearing</h3>
+        <div class="graph-opts">
+          <label class="switch small"><input type="checkbox" id="optGhost"><span>Show the whole run</span></label>
+          <label class="switch small"><input type="checkbox" id="optTable"><span>Table view</span></label>
+          <button class="btn icon small" id="btnGraphClose" aria-label="Hide graph" title="Hide graph">×</button>
+        </div>
+      </div>
+      <div class="legend" id="graphLegend"></div>
+      <div class="chart-box" id="chartBox"><svg id="chart" role="img" aria-label="Belief in each fact over the hearing"></svg><div class="tooltip hidden" id="chartTip"></div></div>
+      <div class="chart-table hidden" id="chartTable"></div>
+    </div>
+  </section>
+
+  <aside class="right">
+    <div class="beliefs card">
+      <div class="card-head">
+        <h3>Live beliefs</h3>
+        <button class="btn small toggle" id="btnGraph2" aria-pressed="false">Graph</button>
+      </div>
+      <div class="belief-sub" id="beliefSub">Probability that each fact is true, updated as evidence is heard.</div>
+      <div id="beliefList"></div>
+      <div class="belief-foot muted small" id="beliefFoot"></div>
+    </div>
+
+    <div class="side card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="transcript" role="tab">Transcript</button>
+        <button class="tab" data-tab="exhibits" role="tab">Exhibits</button>
+        <button class="tab" data-tab="case" role="tab">Case</button>
+      </div>
+      <div class="tab-body" id="tab-transcript">
+        <div class="tr-tools"><input type="search" id="trSearch" placeholder="Search the transcript"><label class="switch small"><input type="checkbox" id="optFollow" checked><span>Follow</span></label></div>
+        <div class="transcript" id="transcript"></div>
+      </div>
+      <div class="tab-body hidden" id="tab-exhibits"><div id="exhibits"></div></div>
+      <div class="tab-body hidden" id="tab-case"><div id="caseInfo"></div></div>
+    </div>
+  </aside>
+</main>
+
+<main class="page hidden" id="page-explain">
+  <div class="explain-grid">
+    <section class="card why-card">
+      <div class="card-head"><h3>Why this line happened</h3><span class="muted small">It follows the hearing as it plays</span></div>
+      <div id="whyBody"></div>
+      <div class="module-key" id="moduleKey"></div>
+    </section>
+    <aside class="card explain-list-card">
+      <div class="card-head"><h3>Every line, explained</h3><span class="muted small">Click to jump</span></div>
+      <div class="explain-list" id="explainList"></div>
+    </aside>
+    <section class="card step-card" id="stepCard">
+      <div class="card-head"><h3>The 11 steps of the simulator</h3><label class="switch small"><input type="checkbox" id="optStepFollow" checked><span>Show the step for the current line</span></label></div>
+      <div class="step-chips" id="stepChips"></div>
+      <div class="step-body" id="stepBody"></div>
+    </section>
+  </div>
+</main>
+
+<main class="page hidden" id="page-graph">
+  <div class="graph-grid">
+    <section class="card">
+      <div class="card-head"><h3>Dispute graph</h3><span class="muted small">How exhibits, facts, arguments and law connect. It updates live as exhibits are admitted or excluded.</span></div>
+      <div class="dg-legend">
+        <span><i class="ln sup"></i>supports</span><span><i class="ln con"></i>goes against</span><span><i class="ln rest"></i>argument rests on fact</span><span><i class="ln law"></i>top authority (legal certainty)</span>
+        <span><i class="bx admitted"></i>admitted</span><span><i class="bx excluded"></i>excluded</span><span><i class="bx unheard"></i>not heard yet</span><span><i class="bx hot"></i>mentioned in the current line</span>
+      </div>
+      <div class="dgraph-box" id="dgraphBox"><svg id="dgraph" role="img" aria-label="Dispute graph"></svg></div>
+    </section>
+    <aside class="card"><div class="card-head"><h3>Details</h3></div><div id="dgDetail"></div></aside>
+  </div>
+</main>
+
+<main class="page hidden" id="page-people">
+  <section class="card"><div class="card-head"><h3>People</h3><span class="muted small">Witness scores, what they know, and what they concede when pressed</span></div><div class="people-grid" id="peopleGrid"></div></section>
+  <section class="card"><div class="card-head"><h3>Exhibits</h3><span class="muted small">Status updates live as the hearing plays</span></div><div class="exhibit-grid" id="exhibitGrid"></div></section>
+</main>
+
+<!-- New hearing -->
+<div class="modal hidden" id="newModal" role="dialog" aria-modal="true" aria-labelledby="newTitle">
+  <div class="modal-card wide">
+    <div class="modal-head"><h2 id="newTitle">New hearing</h2><button class="btn icon" data-close aria-label="Close">×</button></div>
+    <div class="modal-body" id="newForm">
+      <div class="two-col">
+        <div>
+          <h4>1. Case</h4>
+          <div class="seg"><button class="seg-btn active" data-src="pick">Pick a case</button><button class="seg-btn" data-src="upload">Upload JSON</button></div>
+          <div id="srcPick"><div class="case-list" id="caseList"></div></div>
+          <div id="srcUpload" class="hidden">
+            <label class="drop" id="drop"><input type="file" id="fileInput" accept=".json,application/json"><span id="dropText">Drop a case .json here or click to choose</span></label>
+            <div class="upload-info" id="uploadInfo"></div>
+          </div>
+        </div>
+        <div>
+          <h4>2. Options</h4>
+          <label class="field">Language model
+            <select id="llmMode">
+              <option value="auto" selected>Auto: use Ollama if it is running, else rules</option>
+              <option value="rule">Rules only (fastest, no model)</option>
+              <option value="ollama">Ollama (must be running)</option>
+            </select>
+          </label>
+          <label class="field">Ollama model <input type="text" id="llmModel" placeholder="llama3.2 (the default in main.py)"></label>
+          <label class="field">Standard of proof
+            <select id="standard"><option value="serious">Serious allegation (70%)</option><option value="civil">Civil, balance of probabilities (50%)</option></select>
+          </label>
+          <label class="switch"><input type="checkbox" id="useChroma" checked><span>Use ChromaDB knowledge base</span></label>
+          <p class="muted small">Runs <code>main.py --skip-analysis</code>. With rules only it takes about half a minute to a minute.</p>
+        </div>
+      </div>
+      <div class="error hidden" id="newError"></div>
+    </div>
+    <div class="modal-body hidden" id="runProgress">
+      <div class="run-head"><div class="spinner" id="spinner"></div><div><div id="runState">Running the simulator…</div><div class="muted small" id="runElapsed"></div></div></div>
+      <ol class="steps" id="runSteps"></ol>
+      <details><summary>Console output</summary><pre class="log" id="runLog"></pre></details>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close id="btnCancelNew">Cancel</button>
+      <button class="btn primary" id="btnRun">Run simulator</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cast and voices -->
+<div class="modal hidden" id="castModal" role="dialog" aria-modal="true" aria-labelledby="castTitle">
+  <div class="modal-card wide">
+    <div class="modal-head"><h2 id="castTitle">Cast &amp; voices</h2><button class="btn icon" data-close aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <p class="muted small" id="voiceSummary"></p>
+      <div class="cast-list" id="castList"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" id="btnResetVoices">Reset to automatic</button>
+      <button class="btn primary" data-close>Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Person / exhibit card -->
+<div class="modal hidden" id="infoModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="infoTitle"></h2><button class="btn icon" data-close aria-label="Close">×</button></div>
+    <div class="modal-body" id="infoBody"></div>
+  </div>
+</div>
+
+<!-- Verdict -->
+<div class="modal hidden" id="verdictModal" role="dialog" aria-modal="true">
+  <div class="modal-card verdict-card">
+    <div class="modal-head"><h2>Judgment</h2><button class="btn icon" data-close aria-label="Close">×</button></div>
+    <div class="modal-body" id="verdictBody"></div>
+    <div class="modal-foot"><button class="btn" id="btnReplay">Replay from the start</button><button class="btn primary" data-close>Close</button></div>
+  </div>
+</div>
+
+<!-- Help -->
+<div class="modal hidden" id="helpModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head"><h2>How to use it</h2><button class="btn icon" data-close aria-label="Close">×</button></div>
+    <div class="modal-body help">
+      <p><kbd>Space</kbd> play or pause &nbsp; <kbd>←</kbd> <kbd>→</kbd> previous or next line &nbsp; <kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd> previous or next phase</p>
+      <p><kbd>G</kbd> show or hide the graph &nbsp; <kbd>M</kbd> voice on or off &nbsp; <kbd>S</kbd> step-by-step mode</p>
+      <p>Click a person in the courtroom to see who they are and change their voice. Click an exhibit or fact chip under a line to read it. Click any transcript line, timeline phase or graph point to jump there.</p>
+      <p>For the most natural and most varied voices, open this page in <b>Microsoft Edge</b>. Edge has neural voices, including Indian English ones.</p>
+    </div>
+  </div>
+</div>
+
+<script src="portraits.js"></script>
+<script src="speech.js"></script>
+<script src="room.js"></script>
+<script src="chart.js"></script>
+<script src="pages.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

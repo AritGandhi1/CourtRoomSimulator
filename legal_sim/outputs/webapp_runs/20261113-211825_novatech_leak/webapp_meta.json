@@ -1,0 +1,19 @@
+{
+  "id": "20261113-211825_novatech_leak",
+  "case_file": "C:\\Users\\aritg\\Downloads\\legal_sim_from_server\\legal_sim\\cases\\novatech_leak.json",
+  "command": [
+    "C:\\Users\\aritg\\Downloads\\legal_sim_from_server\\legal_sim\\main.py",
+    "--case",
+    "C:\\Users\\aritg\\Downloads\\legal_sim_from_server\\legal_sim\\cases\\novatech_leak.json",
+    "--skip-analysis",
+    "--llm",
+    "rule",
+    "--out-dir",
+    "C:\\Users\\aritg\\Downloads\\legal_sim_from_server\\legal_sim\\outputs\\webapp_runs\\20261113-211825_novatech_leak",
+    "--standard",
+    "serious"
+  ],
+  "started": 1794584905.5902822,
+  "llm": "rule",
+  "model": ""
+}

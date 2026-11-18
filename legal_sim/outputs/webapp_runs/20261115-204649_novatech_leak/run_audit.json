@@ -1,0 +1,1104 @@
+{
+  "evidence_links": [
+    {
+      "evidence": "e_logs",
+      "case": [
+        "f_access",
+        null
+      ],
+      "proposed": [
+        "f_access",
+        null
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_vpn",
+      "case": [
+        "f_remote",
+        "f_present"
+      ],
+      "proposed": [
+        "f_remote",
+        "f_present"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_cctv",
+      "case": [
+        "f_present",
+        "f_remote"
+      ],
+      "proposed": [
+        "f_present",
+        "f_remote"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_guard",
+      "case": [
+        "f_present",
+        "f_remote"
+      ],
+      "proposed": [
+        "f_present",
+        "f_remote"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_arjun",
+      "case": [
+        "f_leak",
+        null
+      ],
+      "proposed": [
+        "f_leak",
+        null
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_email",
+      "case": [
+        "f_leak",
+        null
+      ],
+      "proposed": [
+        "f_leak",
+        null
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_arjun_email",
+      "case": [
+        "f_leak",
+        null
+      ],
+      "proposed": [
+        "f_leak",
+        null
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_tip",
+      "case": [
+        "f_leak",
+        null
+      ],
+      "proposed": [
+        "f_leak",
+        null
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_memo",
+      "case": [
+        "f_leak",
+        null
+      ],
+      "proposed": [
+        "f_leak",
+        null
+      ],
+      "source": "case file",
+      "agree": false,
+      "flag": ""
+    },
+    {
+      "evidence": "e_alibi",
+      "case": [
+        "f_remote",
+        "f_present"
+      ],
+      "proposed": [
+        "f_remote",
+        "f_present"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    }
+  ],
+  "hearing": [
+    {
+      "phase": "Opening",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "This court will hear NovaTech Client-List Leak. Brightline Pvt Ltd says its employee Ravi leaked its confidential client list to the competitor NovaTech on the night of 12 March, around 23:40. Ravi denies it and says he was at home. The burden of proof is on the plaintiff.",
+      "final": "This court will hear NovaTech Client-List Leak. Brightline Pvt Ltd says its employee Ravi leaked its confidential client list to the competitor NovaTech on the night of 12 March, around 23:40. Ravi denies it and says he was at home. The burden of proof is on the plaintiff.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Opening",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "The plaintiff will prove this: Ravi downloaded the list in person from the office [p1], relying on e_logs, e_cctv, e_guard and Section 43, Information Technology Act, 2000. We will also show this: Ravi had motive to harm the company [p3].",
+      "final": "The plaintiff will prove this: Ravi downloaded the list in person from the office [p1], relying on e_logs, e_cctv, e_guard and Section 43, Information Technology Act, 2000. We will also show this: Ravi had motive to harm the company [p3].",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "p1",
+        "p3",
+        "itact_s43"
+      ]
+    },
+    {
+      "phase": "Opening",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Minimax (depth 3, belief scoring) expected exchange: p1 -> d1 -> p3, score +0.156",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Opening",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Evidence minimax (2 lead exhibits each): P:e_logs -> D:e_vpn -> P:e_cctv -> D:e_alibi, score +0.048",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Opening",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "The defence case is this: Account was used remotely; someone else may have had Ravi's credentials [d1]. The plaintiff must prove its case; see Section 66C, Information Technology Act, 2000.",
+      "final": "The defence case is this: Account was used remotely; someone else may have had Ravi's credentials [d1]. The plaintiff must prove its case; see Section 66C, Information Technology Act, 2000.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "d1",
+        "itact_s66c"
+      ]
+    },
+    {
+      "phase": "Opening",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Plaintiff plans at start: Establish(f_access): 5 steps, Establish(f_present): unreachable (best 60.2%), Establish(f_leak): unreachable (best 66.5%)",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Opening",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Defendant plans at start: Establish(f_remote): unreachable (best 56.9%)",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "Priya, please tell the court what you know about this: Server access log: client_list.xlsx downloaded by user ravi at 23:40.",
+      "final": "Priya, please tell the court what you know about this: Server access log: client_list.xlsx downloaded by user ravi at 23:40.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_logs"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Priya (IT admin)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "At 23:40 on 12 March the file server log shows client_list.xlsx downloaded by user ravi. The VPN log shows ravi connected from his home IP between 23:38 and 23:52. I exported both logs myself and signed the certificate.",
+      "final": "At 23:40 on 12 March the file server log shows client_list.xlsx downloaded by user ravi. The VPN log shows ravi connected from his home IP between 23:38 and 23:52. I exported both logs myself and signed the certificate.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_logs",
+        "e_vpn"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "I tender e_logs: Server access log: client_list.xlsx downloaded by user ravi at 23:40.",
+      "final": "I tender e_logs: Server access log: client_list.xlsx downloaded by user ravi at 23:40.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_logs"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_logs admitted. P(f_access) 50.0% -> 74.5%; P(f_leak) 47.2% -> 60.5%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "Meena, please tell the court what you know about this: CCTV entrance 23:35, hooded figure, face unclear; Guard: I think it was Ravi entering around 23:30.",
+      "final": "Meena, please tell the court what you know about this: CCTV entrance 23:35, hooded figure, face unclear; Guard: I think it was Ravi entering around 23:30.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_cctv",
+        "e_guard"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Meena (night guard)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "Around half eleven a man in a grey hoodie walked in through the main entrance. I think it was Ravi, I'm fairly sure. I gave the CCTV recording to the company.",
+      "final": "Around half eleven a man in a grey hoodie walked in through the main entrance. I think it was Ravi, I'm fairly sure. I gave the CCTV recording to the company.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_cctv",
+        "e_guard"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "I tender e_cctv: CCTV entrance 23:35, hooded figure, face unclear.",
+      "final": "I tender e_cctv: CCTV entrance 23:35, hooded figure, face unclear.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_cctv"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_cctv admitted. P(f_present) 50.0% -> 71.9%; P(f_remote) 50.0% -> 28.1%; P(f_leak) 60.5% -> 63.6%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "I tender e_guard: Guard: I think it was Ravi entering around 23:30.",
+      "final": "I tender e_guard: Guard: I think it was Ravi entering around 23:30.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_guard"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_guard admitted. P(f_present) 71.9% -> 81.2%; P(f_remote) 28.1% -> 18.8%; P(f_leak) 63.6% -> 65.0%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "Meena, how much of what you described did you actually see or check yourself?",
+      "final": "Meena, how much of what you described did you actually see or check yourself?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_guard",
+        "bsa_s158"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Meena (night guard)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "To be honest I never saw his face. I said Ravi because of his height and build.",
+      "final": "To be honest I never saw his face. I said Ravi because of his height and build.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_guard"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Meena clarified on cross-examination. P(f_present) 81.2% -> 77.7%; P(f_remote) 18.8% -> 22.3%; P(f_leak) 65.0% -> 64.5%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-planning (Plaintiff) after 'Meena clarified on cross-examination': Establish(f_present) was unreachable (best 60.2%), now unreachable (best 55.0%)",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-planning (Plaintiff) after 'Meena clarified on cross-examination': Establish(f_leak) was unreachable (best 66.5%), now unreachable (best 65.8%)",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "Meena, on re-examination: what can you tell the court for certain?",
+      "final": "Meena, on re-examination: what can you tell the court for certain?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_guard"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Meena (night guard)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "Around 23:30 a man in a grey hoodie walked in.",
+      "final": "Around 23:30 a man in a grey hoodie walked in.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_guard"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-examination of Meena: clarification only, no new evidence, beliefs unchanged.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "Arjun, please tell the court what you know about this: Arjun: Ravi said he would make the company pay; Unverified screenshot of email from Ravi's Gmail to NovaTech with client_list.xlsx; Arjun: I saw an email from Ravi's Gmail to NovaTech with the client list attached.",
+      "final": "Arjun, please tell the court what you know about this: Arjun: Ravi said he would make the company pay; Unverified screenshot of email from Ravi's Gmail to NovaTech with client_list.xlsx; Arjun: I saw an email from Ravi's Gmail to NovaTech with the client list attached.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_arjun",
+        "e_email",
+        "e_arjun_email"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Arjun (colleague, rival for promotion)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "Two months ago Ravi told me in the canteen that he would make the company pay. Later I got a screenshot of an email from Ravi's Gmail to NovaTech with the client list attached.",
+      "final": "Two months ago Ravi told me in the canteen that he would make the company pay. Later I got a screenshot of an email from Ravi's Gmail to NovaTech with the client list attached.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_arjun",
+        "e_email",
+        "e_arjun_email"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "I tender e_arjun: Arjun: Ravi said he would make the company pay.",
+      "final": "I tender e_arjun: Arjun: Ravi said he would make the company pay.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_arjun"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_arjun admitted. P(f_leak) 64.5% -> 68.8%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "I tender e_email: Unverified screenshot of email from Ravi's Gmail to NovaTech with client_list.xlsx.",
+      "final": "I tender e_email: Unverified screenshot of email from Ravi's Gmail to NovaTech with client_list.xlsx.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_email"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "Objection to e_email: authenticity, electronic-record certificate. See Section 63 (IEA s.65B), Bharatiya Sakshya Adhiniyam, 2023.",
+      "final": "Objection to e_email: authenticity, electronic-record certificate. See Section 63 (IEA s.65B), Bharatiya Sakshya Adhiniyam, 2023.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_email",
+        "bsa_s63"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "Objection sustained. e_email is excluded (authenticity, electronic-record certificate) under Section 63 (IEA s.65B), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "final": "Objection sustained. e_email is excluded (authenticity, electronic-record certificate) under Section 63 (IEA s.65B), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_email",
+        "bsa_s63"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_email excluded and not counted.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "I tender e_arjun_email: Arjun: I saw an email from Ravi's Gmail to NovaTech with the client list attached.",
+      "final": "I tender e_arjun_email: Arjun: I saw an email from Ravi's Gmail to NovaTech with the client list attached.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_arjun_email"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "Objection to e_arjun_email: contents of document. See Section 54 (IEA s.59), Bharatiya Sakshya Adhiniyam, 2023.",
+      "final": "Objection to e_arjun_email: contents of document. See Section 54 (IEA s.59), Bharatiya Sakshya Adhiniyam, 2023.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_arjun_email",
+        "bsa_s54"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "Objection sustained. e_arjun_email is excluded (contents of document) under Section 54 (IEA s.59), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "final": "Objection sustained. e_arjun_email is excluded (contents of document) under Section 54 (IEA s.59), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_arjun_email",
+        "bsa_s54"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_arjun_email excluded and not counted.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "Arjun, you are described as colleague, rival for promotion. Are you really neutral in this case?",
+      "final": "Arjun, you are described as colleague, rival for promotion. Are you really neutral in this case?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_arjun",
+        "bsa_s158"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Arjun (colleague, rival for promotion)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "That is right (colleague, rival for promotion). But what I told the court is what I remember.",
+      "final": "That is right (colleague, rival for promotion). But what I told the court is what I remember.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_arjun"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Arjun was impeached on cross-examination. P(f_leak) 68.8% -> 66.7%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-planning (Plaintiff) after 'Arjun was impeached on cross-examination': Establish(f_leak) was unreachable (best 65.8%), now unreachable (best 63.5%)",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "Arjun, on re-examination: what can you tell the court for certain?",
+      "final": "Arjun, on re-examination: what can you tell the court for certain?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_arjun"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Arjun (colleague, rival for promotion)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "About 60 days before the leak, after the bonus announcement, Ravi said in the canteen that he would 'make the company pay'.",
+      "final": "About 60 days before the leak, after the bonus announcement, Ravi said in the canteen that he would 'make the company pay'.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_arjun"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-examination of Arjun: clarification only, no new evidence, beliefs unchanged.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Anonymous tipster does not appear; counsel offers the statement without the witness.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "I tender e_tip: Anonymous tip: Ravi sold the list.",
+      "final": "I tender e_tip: Anonymous tip: Ravi sold the list.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_tip"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "Objection to e_tip: hearsay, competence. See Section 55 (IEA s.60), Bharatiya Sakshya Adhiniyam, 2023.",
+      "final": "Objection to e_tip: hearsay, competence. See Section 55 (IEA s.60), Bharatiya Sakshya Adhiniyam, 2023.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_tip",
+        "bsa_s55"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "Objection sustained. e_tip is excluded (hearsay, competence) under Section 55 (IEA s.60), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "final": "Objection sustained. e_tip is excluded (hearsay, competence) under Section 55 (IEA s.60), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_tip",
+        "bsa_s55"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_tip excluded and not counted.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "I tender e_memo: Company attorney memo assessing Ravi's liability.",
+      "final": "I tender e_memo: Company attorney memo assessing Ravi's liability.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_memo"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "Objection to e_memo: privilege. See Section 132 (IEA s.126), Bharatiya Sakshya Adhiniyam, 2023.",
+      "final": "Objection to e_memo: privilege. See Section 132 (IEA s.126), Bharatiya Sakshya Adhiniyam, 2023.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_memo",
+        "bsa_s132"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "Objection sustained. e_memo is excluded (privilege) under Section 132 (IEA s.126), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "final": "Objection sustained. e_memo is excluded (privilege) under Section 132 (IEA s.126), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_memo",
+        "bsa_s132"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_memo excluded and not counted.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "Priya, please tell the court what you know about this: VPN log: ravi session from home IP 23:38-23:52.",
+      "final": "Priya, please tell the court what you know about this: VPN log: ravi session from home IP 23:38-23:52.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_vpn"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Priya (IT admin)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "At 23:40 on 12 March the file server log shows client_list.xlsx downloaded by user ravi. The VPN log shows ravi connected from his home IP between 23:38 and 23:52. I exported both logs myself and signed the certificate.",
+      "final": "At 23:40 on 12 March the file server log shows client_list.xlsx downloaded by user ravi. The VPN log shows ravi connected from his home IP between 23:38 and 23:52. I exported both logs myself and signed the certificate.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_logs",
+        "e_vpn"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "I tender e_vpn: VPN log: ravi session from home IP 23:38-23:52.",
+      "final": "I tender e_vpn: VPN log: ravi session from home IP 23:38-23:52.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_vpn"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_vpn admitted. P(f_present) 77.7% -> 56.1%; P(f_remote) 22.3% -> 43.9%; P(f_leak) 66.7% -> 63.7%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "Karan, please tell the court what you know about this: Karan: Ravi was home watching a match all night.",
+      "final": "Karan, please tell the court what you know about this: Karan: Ravi was home watching a match all night.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_alibi"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Karan (Ravi's flatmate)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "Ravi was at home with me watching the match all night on 12 March. He never went out.",
+      "final": "Ravi was at home with me watching the match all night on 12 March. He never went out.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_alibi"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "I tender e_alibi: Karan: Ravi was home watching a match all night.",
+      "final": "I tender e_alibi: Karan: Ravi was home watching a match all night.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_alibi"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_alibi admitted. P(f_present) 56.1% -> 46.9%; P(f_remote) 43.9% -> 53.1%; P(f_leak) 63.7% -> 62.4%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "Karan, you are described as Ravi's flatmate. Are you really neutral in this case?",
+      "final": "Karan, you are described as Ravi's flatmate. Are you really neutral in this case?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_alibi",
+        "bsa_s158"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Karan (Ravi's flatmate)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "I fell asleep on the sofa around ten, so I can't actually say where Ravi was at 23:40.",
+      "final": "I fell asleep on the sofa around ten, so I can't actually say where Ravi was at 23:40.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_alibi"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Karan was impeached on cross-examination. P(f_present) 46.9% -> 55.0%; P(f_remote) 53.1% -> 45.0%; P(f_leak) 62.4% -> 63.5%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-planning (Defendant) after 'Karan was impeached on cross-examination': Establish(f_remote) was unreachable (best 56.9%), now unreachable (best 48.9%)",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "Karan, on re-examination: what can you tell the court for certain?",
+      "final": "Karan, on re-examination: what can you tell the court for certain?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_alibi"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Karan (Ravi's flatmate)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "Karan and Ravi started watching a cricket match at home at about 20:00 on 12 March.",
+      "final": "Karan and Ravi started watching a cricket match at home at about 20:00 on 12 March.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_alibi"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-examination of Karan: clarification only, no new evidence, beliefs unchanged.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Court investigation",
+      "speaker": "Inspector Iyer",
+      "role": "court-appointed investigator",
+      "draft": "Timeline check: e_vpn and e_guard place Ravi at home and office 8 minutes apart; e_guard and e_alibi place Ravi at office and home 0 minutes apart. These accounts cannot all be true.",
+      "final": "Timeline check: e_vpn and e_guard place Ravi at home and office 8 minutes apart; e_guard and e_alibi place Ravi at office and home 0 minutes apart. These accounts cannot all be true.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_alibi",
+        "e_guard",
+        "e_vpn"
+      ]
+    },
+    {
+      "phase": "Court investigation",
+      "speaker": "Inspector Iyer",
+      "role": "court-appointed investigator",
+      "draft": "On f_present (Ravi was physically in the office at 23:40), no further fact-finding step would change the belief, and the legal issue behind p1 should be examined. After it, the belief is 55.0%, so the fact remains unresolved.",
+      "final": "On f_present (Ravi was physically in the office at 23:40), no further fact-finding step would change the belief, and the legal issue behind p1 should be examined. After it, the belief is 55.0%, so the fact remains unresolved.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "f_present"
+      ]
+    },
+    {
+      "phase": "Court investigation",
+      "speaker": "Inspector Iyer",
+      "role": "court-appointed investigator",
+      "draft": "On f_leak (Ravi sent the client list to the competitor NovaTech), no further fact-finding step would change the belief, and the legal issue behind p2 should be examined. After it, the belief is 63.5%, so the fact remains unresolved.",
+      "final": "On f_leak (Ravi sent the client list to the competitor NovaTech), no further fact-finding step would change the belief, and the legal issue behind p2 should be examined. After it, the belief is 63.5%, so the fact remains unresolved.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "f_leak"
+      ]
+    },
+    {
+      "phase": "Arguments",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Minimax on the evidence as heard: p1 -> d1 -> p3, score +0.188",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Arguments",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "Ravi downloaded the list in person from the office [p1]. The facts it needs: f_access 74.5%, f_present 55.0%; the rule is Section 43, Information Technology Act, 2000.",
+      "final": "Ravi downloaded the list in person from the office [p1]. The facts it needs: f_access 74.5%, f_present 55.0%; the rule is Section 43, Information Technology Act, 2000.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "p1",
+        "itact_s43"
+      ]
+    },
+    {
+      "phase": "Arguments",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "In answer to p1: Account was used remotely; someone else may have had Ravi's credentials [d1]. The weak point is that f_present stands at only 55.0%, because e_vpn points the other way; Apex Data Ltd v. Mehra (2019) supports this.",
+      "final": "In answer to p1: Account was used remotely; someone else may have had Ravi's credentials [d1]. The weak point is that f_present stands at only 55.0%, because e_vpn points the other way; Apex Data Ltd v. Mehra (2019) supports this.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "d1",
+        "p1",
+        "f_present",
+        "e_vpn",
+        "prec_apex_2019"
+      ]
+    },
+    {
+      "phase": "Arguments",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "Ravi had motive to harm the company [p3]. The facts it needs: f_leak 63.5%; the rule is Section 66, Information Technology Act, 2000.",
+      "final": "Ravi had motive to harm the company [p3]. The facts it needs: f_leak 63.5%; the rule is Section 66, Information Technology Act, 2000.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "p3",
+        "itact_s66"
+      ]
+    },
+    {
+      "phase": "Arguments",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "In rebuttal on p1: the answer d1 does not hold. The weak point is that f_remote stands at only 45.0%, and the testimony behind it (e_alibi) was impeached; Northstar Pvt Ltd v. Bhatia (2020) supports this.",
+      "final": "In rebuttal on p1: the answer d1 does not hold. The weak point is that f_remote stands at only 45.0%, and the testimony behind it (e_alibi) was impeached; Northstar Pvt Ltd v. Bhatia (2020) supports this.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "p1",
+        "d1",
+        "f_remote",
+        "e_alibi",
+        "prec_northstar_2020"
+      ]
+    },
+    {
+      "phase": "Closing",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Brightline Pvt Ltd",
+      "draft": "Our strongest point is e_logs. The other side relies on e_vpn, but it does not carry the case. p1 rests on facts at 41.0%; p3 rests on facts at 63.5%.",
+      "final": "Our strongest point is e_logs. The other side relies on e_vpn, but it does not carry the case. p1 rests on facts at 41.0%; p3 rests on facts at 63.5%.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_logs",
+        "e_vpn",
+        "p1",
+        "p3"
+      ]
+    },
+    {
+      "phase": "Closing",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Ravi",
+      "draft": "Our strongest point is e_vpn. The other side relies on e_cctv, but it does not carry the case. d1 rests on facts at 45.0%.",
+      "final": "Our strongest point is e_vpn. The other side relies on e_cctv, but it does not carry the case. d1 rests on facts at 45.0%.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_vpn",
+        "e_cctv",
+        "d1"
+      ]
+    },
+    {
+      "phase": "Closing",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Argument p2 has no admissible evidence left and is withdrawn from consideration.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Judgment",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "Findings: Ravi's account downloaded client_list.xlsx at 23:40 on 12 March [f_access]: 74.5%; Ravi was physically in the office at 23:40 [f_present]: 55.0%; Ravi's account was used from outside the office (home IP via VPN) [f_remote]: 45.0%; Ravi sent the client list to the competitor NovaTech [f_leak]: 63.5%. Excluded and not considered: e_email, e_arjun_email, e_tip, e_memo. Plaintiff's strongest argument is p3 (Ravi had motive to harm the company; facts 63.5%, law 68.3%). Its major weakness: f_leak stands at only 63.5%, and the testimony behind it (e_arjun) was impeached; Orion Ltd v. Kapoor (2016) supports this. Defence's strongest argument is d1 (Account was used remotely; someone else may have had Ravi's credentials; facts 45.0%, law 58.5%). Its major weakness: f_remote stands at only 45.0%, and the testimony behind it (e_alibi) was impeached; Northstar Pvt Ltd v. Bhatia (2020) supports this. Unresolved: f_present, f_remote, f_leak. Final claim [f_leak] (Ravi sent the client list to the competitor NovaTech): 63.5%, from its own evidence 53.3%, adjusted by the facts it depends on (f_access 74.5%, f_present 55.0%). Standard applied: balance of probabilities with heightened scrutiny for a serious allegation (70%). Recommendation: the claim is not established; f_leak is below 70%.",
+      "final": "Findings: Ravi's account downloaded client_list.xlsx at 23:40 on 12 March [f_access]: 74.5%; Ravi was physically in the office at 23:40 [f_present]: 55.0%; Ravi's account was used from outside the office (home IP via VPN) [f_remote]: 45.0%; Ravi sent the client list to the competitor NovaTech [f_leak]: 63.5%. Excluded and not considered: e_email, e_arjun_email, e_tip, e_memo. Plaintiff's strongest argument is p3 (Ravi had motive to harm the company; facts 63.5%, law 68.3%). Its major weakness: f_leak stands at only 63.5%, and the testimony behind it (e_arjun) was impeached; Orion Ltd v. Kapoor (2016) supports this. Defence's strongest argument is d1 (Account was used remotely; someone else may have had Ravi's credentials; facts 45.0%, law 58.5%). Its major weakness: f_remote stands at only 45.0%, and the testimony behind it (e_alibi) was impeached; Northstar Pvt Ltd v. Bhatia (2020) supports this. Unresolved: f_present, f_remote, f_leak. Final claim [f_leak] (Ravi sent the client list to the competitor NovaTech): 63.5%, from its own evidence 53.3%, adjusted by the facts it depends on (f_access 74.5%, f_present 55.0%). Standard applied: balance of probabilities with heightened scrutiny for a serious allegation (70%). Recommendation: the claim is not established; f_leak is below 70%.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "f_access",
+        "f_present",
+        "f_remote",
+        "f_leak",
+        "e_email",
+        "e_arjun_email",
+        "e_tip",
+        "e_memo",
+        "p3",
+        "e_arjun",
+        "prec_orion_2016",
+        "d1",
+        "e_alibi",
+        "prec_northstar_2020"
+      ]
+    }
+  ],
+  "llm": null,
+  "knowledge_base": "ChromaDB legal_corpus at C:\\Users\\aritg\\Downloads\\legal_sim_from_server\\legal_sim\\chroma_db\\chroma_db (keyword search) + local TF-IDF (knowledge_base/supplementary_authorities.json)"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "20261112-134145_novatech_leak",
+  "case_file": "/sessions/rcw-013cazoif3uublhfbkxuze2g/mnt/legal_sim_from_server/legal_sim/cases/novatech_leak.json",
+  "command": [
+    "/sessions/rcw-013cazoif3uublhfbkxuze2g/mnt/legal_sim_from_server/legal_sim/main.py",
+    "--case",
+    "/sessions/rcw-013cazoif3uublhfbkxuze2g/mnt/legal_sim_from_server/legal_sim/cases/novatech_leak.json",
+    "--skip-analysis",
+    "--llm",
+    "rule",
+    "--out-dir",
+    "/sessions/rcw-013cazoif3uublhfbkxuze2g/mnt/legal_sim_from_server/legal_sim/outputs/webapp_runs/20261112-134145_novatech_leak"
+  ],
+  "started": 1794490905.400956,
+  "llm": "rule",
+  "model": ""
+}

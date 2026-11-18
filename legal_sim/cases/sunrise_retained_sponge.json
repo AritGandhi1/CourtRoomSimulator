@@ -1,0 +1,165 @@
+{
+  "id": "case_meera",
+  "title": "Sunrise Hospital Retained-Sponge Negligence",
+  "domain": "medical negligence",
+  "background_facts": "Meera Iyer, a 46-year-old schoolteacher, had her gallbladder removed by Dr Mehta at Sunrise Hospital, Nagpur, on 4 June. She was discharged on 7 June but developed fever and abdominal pain. A CT scan on 2 July showed a surgical sponge inside her abdomen, and on 5 July Dr Sen at City Care Clinic removed it from a pus-filled abscess. Meera says Dr Mehta left the operating theatre before the wound was closed, the sponge count was never done, and she needed a second operation and six weeks off work. Dr Mehta says he personally counted and closed, that the sponge must have entered during a dressing procedure at Lotus Clinic on 20 June, and that her uncontrolled diabetes caused the abscess.",
+  "parties": {
+    "Plaintiff": "Meera Iyer",
+    "Defendant": "Dr Mehta"
+  },
+  "claim": "f_negligent",
+  "facts": [
+    {"id": "f_retained", "description": "A surgical sponge was left inside Meera's abdomen",
+     "cues": ["sponge inside", "foreign body", "radio-opaque marker", "gauze sponge", "retained sponge"]},
+    {"id": "f_first_surgery", "description": "The sponge was left during Dr Mehta's gallbladder surgery at Sunrise Hospital on 4 June", "exclusive_group": "g_source",
+     "cues": ["batch tag", "sunrise batch", "sh-0604", "from that surgery", "first operation"]},
+    {"id": "f_second_surgery", "description": "The sponge entered during the dressing procedure at Lotus Clinic on 20 June", "exclusive_group": "g_source",
+     "cues": ["lotus clinic", "later procedure", "20 june", "dressing procedure", "any later"]},
+    {"id": "f_count_skipped", "description": "The sponge count before closing the wound was not properly done because Dr Mehta left the theatre", "exclusive_group": "g_count",
+     "cues": ["left the theatre", "count was not done", "never completed", "filled in later", "left before closing", "one sponge missing"]},
+    {"id": "f_count_done", "description": "The sponge count before closing was properly done and recorded", "exclusive_group": "g_count",
+     "cues": ["counted", "twenty in and twenty out", "count was correct", "count sheet", "closed the wound myself"]},
+    {"id": "f_harm", "description": "The retained sponge caused the abscess and the second operation", "exclusive_group": "g_cause",
+     "cues": ["abscess around", "wrapped around the sponge", "pus", "caused the infection", "had to operate"]},
+    {"id": "f_diabetes", "description": "Meera's uncontrolled diabetes caused the abscess", "exclusive_group": "g_cause",
+     "cues": ["diabetes", "blood sugar", "hba1c", "poorly controlled"]},
+    {"id": "f_negligent", "description": "Dr Mehta's negligence in the 4 June surgery caused Meera's injury",
+     "depends_on": [
+       {"fact": "f_retained", "if_true": 2.5, "if_false": 0.1, "why": "There is no negligence claim at all unless a sponge was actually left inside her"},
+       {"fact": "f_first_surgery", "if_true": 2.5, "if_false": 0.2, "why": "Dr Mehta is only responsible if the sponge came from his operation and not from the later clinic visit"},
+       {"fact": "f_count_skipped", "if_true": 2.0, "if_false": 0.6, "why": "A skipped count is a clear breach of standard surgical practice; a proper count makes a lapse less likely but does not rule it out"},
+       {"fact": "f_harm", "if_true": 2.0, "if_false": 0.4, "why": "Damages need the sponge to have caused the abscess; if diabetes caused it, the injury is not his fault"}
+     ]}
+  ],
+  "witnesses": [
+    {
+      "id": "w_kapoor", "name": "Dr Kapoor (radiologist)", "reliability_score": 0.9, "bias_score": 0.0, "side": "Plaintiff",
+      "hidden_knowledge": "Dr Kapoor is an independent radiologist at Nagpur Diagnostics. On 2 July he scanned Meera's abdomen and saw a radio-opaque marker of the kind woven into surgical gauze sponges, lying in the gallbladder bed with a fluid collection around it. He issued the report and a signed certificate for the CT images. He has no link to either party.",
+      "statement": "The CT scan of 2 July shows a radio-opaque marker of a gauze sponge inside her abdomen, in the gallbladder bed. It is a foreign body with fluid around it. I signed the report and the certificate for the images."
+    },
+    {
+      "id": "w_sen", "name": "Dr Sen (surgeon at City Care Clinic)", "reliability_score": 0.85, "bias_score": 0.1, "side": "Plaintiff",
+      "hidden_knowledge": "Dr Sen operated on Meera on 5 July. He found a 10 cm gauze sponge wrapped in a pus-filled abscess in the gallbladder bed, deep inside the abdomen. The sponge still had a sewn-in batch tag reading SH-0604, the code Sunrise Hospital uses for its June theatre packs. The port-site wound dressed at Lotus Clinic was a shallow skin wound and did not open into the abdomen. Her blood sugar was high on admission, which he says slows healing but does not create an abscess around a foreign body.",
+      "statement": "On 5 July I had to operate and found a gauze sponge with an abscess around it, deep in the gallbladder bed. The pus was wrapped around the sponge, and the sponge caused the infection. It still carried a Sunrise batch tag SH-0604."
+    },
+    {
+      "id": "w_lata", "name": "Sister Lata (scrub nurse)", "reliability_score": 0.8, "bias_score": 0.3, "side": "Plaintiff",
+      "hidden_knowledge": "Lata was the scrub nurse in Operation Theatre 3 on 4 June. At about 11:15 Dr Mehta was called to an emergency in Operation Theatre 1 and left, and the resident Dr Rao closed the wound. In the rush the final count was never completed; at that moment she was one sponge short but Dr Rao said to close. The count sheet showing twenty in and twenty out was filled in later that evening in the ward on the matron's instruction. She still works at Sunrise and is nervous about her job.",
+      "statement": "Dr Mehta left the theatre at about 11:15, before closing, and Dr Rao closed the wound. The final count was never completed and I was one sponge short. The count sheet was filled in later that evening."
+    },
+    {
+      "id": "w_ramesh", "name": "Ramesh (Meera's husband)", "reliability_score": 0.6, "bias_score": 0.8, "side": "Plaintiff",
+      "hidden_knowledge": "Ramesh was in the waiting area during the surgery and did not see inside the theatre. A ward boy told him the next day that the nurses were saying one sponge was missing. He does not know the ward boy's name.",
+      "statement": "A ward boy told me that the nurses said one sponge was missing after the operation."
+    },
+    {
+      "id": "w_mehta", "name": "Dr Mehta (operating surgeon)", "reliability_score": 0.7, "bias_score": 0.8, "side": "Defendant",
+      "hidden_knowledge": "Dr Mehta performed the laparoscopic part of the operation, which had to be converted to an open procedure. At about 11:15 he was called to an emergency in Operation Theatre 1 and left Dr Rao, a second-year resident, to finish and close. He did not see the final count. He believes Lotus Clinic or Meera's diabetes is to blame and fears for his reputation.",
+      "statement": "I counted the sponges and closed the wound myself. The count was correct. Her poorly controlled diabetes explains the infection.",
+      "concessions": [
+        {"trigger": "cross", "evidence_id": "e_mehta", "text": "I accept I was called to Theatre 1 at about 11:15 and left before the final closure. Dr Rao closed, and I did not see the final count myself.", "changes": {"opportunity_to_observe_score": 0.2}}
+      ]
+    },
+    {
+      "id": "w_rao", "name": "Dr Rao (surgical resident)", "reliability_score": 0.65, "bias_score": 0.6, "side": "Defendant",
+      "hidden_knowledge": "Dr Rao is a second-year resident employed by Sunrise. He closed Meera's wound after Dr Mehta left. Sister Lata said the count was one short, but he assumed it was a counting slip because the theatre was busy and he could not see a sponge in the field. He later relied on the count sheet, which he did not fill in himself.",
+      "statement": "The count sheet records twenty in and twenty out, so the count was correct when I closed.",
+      "concessions": [
+        {"trigger": "cross", "evidence_id": "e_rao", "text": "I did not do the count myself. Sister Lata mentioned it was one short, and I relied on the sheet afterwards.", "changes": {"opportunity_to_observe_score": 0.3}}
+      ]
+    },
+    {
+      "id": "w_bhatt", "name": "Dr Bhatt (defence expert, general surgeon)", "reliability_score": 0.8, "bias_score": 0.5, "side": "Defendant",
+      "hidden_knowledge": "Dr Bhatt is a senior surgeon paid by the defence to give an opinion from the records. He never examined Meera or the sponge. He says a foreign body can be introduced in any later procedure, such as the Lotus Clinic dressing on 20 June, and that uncontrolled diabetes often causes abdominal abscesses. If shown that the sponge carries a Sunrise batch tag and lay deep in the gallbladder bed, he would have to accept it came from the 4 June surgery.",
+      "statement": "A sponge can be left in any later procedure, such as at Lotus Clinic on 20 June. Her diabetes and high HbA1c make an abscess likely without any sponge.",
+      "concessions": [
+        {"trigger": "clarify", "evidence_id": "e_bhatt", "text": "I have not examined the sponge. If it carries a Sunrise batch tag and lay deep in the gallbladder bed, a shallow skin dressing could not have put it there.", "changes": {"opportunity_to_observe_score": 0.3}}
+      ]
+    }
+  ],
+  "evidence": [
+    {"id": "e_ct_scan", "type": "Digital", "description": "CT scan images of 2 July showing a radio-opaque sponge marker in the gallbladder bed, with a s.63 certificate",
+     "authenticity_score": 0.95, "supports_fact": "f_retained", "source_witness_id": "w_kapoor", "persuasiveness_score": 0.9, "time_elapsed_days": 120, "offered_by": "Plaintiff"},
+    {"id": "e_kapoor", "type": "Testimony", "description": "Dr Kapoor: the CT shows a gauze sponge inside her abdomen",
+     "authenticity_score": 1.0, "supports_fact": "f_retained", "source_witness_id": "w_kapoor", "persuasiveness_score": 0.8, "time_elapsed_days": 120, "offered_by": "Plaintiff"},
+    {"id": "e_histopath", "type": "Document", "description": "Pathology report on the removed object: cotton gauze sponge with sewn-in Sunrise Hospital batch tag SH-0604",
+     "authenticity_score": 0.9, "supports_fact": "f_first_surgery", "contradicts_fact": "f_second_surgery", "custodian": "City Care Clinic pathology lab", "persuasiveness_score": 0.9, "time_elapsed_days": 115, "offered_by": "Plaintiff"},
+    {"id": "e_sen", "type": "Testimony", "description": "Dr Sen: I removed a sponge wrapped in a pus-filled abscess deep in the gallbladder bed; it caused the infection",
+     "authenticity_score": 1.0, "supports_fact": "f_harm", "contradicts_fact": "f_diabetes", "source_witness_id": "w_sen", "persuasiveness_score": 0.85, "time_elapsed_days": 115, "offered_by": "Plaintiff"},
+    {"id": "e_lata", "type": "Testimony", "description": "Sister Lata: Dr Mehta left before closing, the final count was never completed and one sponge was short",
+     "authenticity_score": 1.0, "supports_fact": "f_count_skipped", "contradicts_fact": "f_count_done", "source_witness_id": "w_lata", "persuasiveness_score": 0.8, "time_elapsed_days": 145, "offered_by": "Plaintiff"},
+    {"id": "e_cctv", "type": "Digital", "description": "Hospital CCTV still: Dr Mehta entering Operation Theatre 1 in the emergency wing at 11:15 on 4 June",
+     "authenticity_score": 0.9, "supports_fact": "f_count_skipped", "custodian": "Sunrise Hospital security office", "persuasiveness_score": 0.75, "time_elapsed_days": 145,
+     "event_time": "11:15", "location": "Operation Theatre 1 (emergency wing)", "subject": "Dr Mehta", "offered_by": "Plaintiff"},
+    {"id": "e_ramesh", "type": "Testimony", "description": "Ramesh: a ward boy told me the nurses said one sponge was missing",
+     "authenticity_score": 1.0, "supports_fact": "f_count_skipped", "source_witness_id": "w_ramesh", "persuasiveness_score": 0.6, "time_elapsed_days": 144, "first_hand": false, "offered_by": "Plaintiff"},
+    {"id": "e_audit_copy", "type": "Document", "description": "Internal infection-control audit noting missing sponge counts in June, copied from the hospital server without permission by Meera's cousin",
+     "authenticity_score": 0.8, "supports_fact": "f_count_skipped", "custodian": "Copied from Sunrise Hospital's internal server", "persuasiveness_score": 0.85, "time_elapsed_days": 60, "lawfully_obtained": false, "offered_by": "Plaintiff"},
+    {"id": "e_phone_recording", "type": "Digital", "description": "Phone recording made by Ramesh in which a voice said to be Dr Mehta says mistakes happen in a rush, with no certificate",
+     "authenticity_score": 0.5, "supports_fact": "f_negligent", "custodian": "Ramesh's mobile phone", "persuasiveness_score": 0.9, "time_elapsed_days": 100, "has_certificate": false, "offered_by": "Plaintiff"},
+    {"id": "e_insurer_letter", "type": "Document", "description": "Letter from Sunrise Hospital's lawyer to its insurer giving legal advice on likely liability",
+     "authenticity_score": 1.0, "supports_fact": "f_negligent", "custodian": "Sunrise Hospital legal cell", "persuasiveness_score": 0.7, "time_elapsed_days": 80, "privileged": true, "offered_by": "Plaintiff"},
+    {"id": "e_count_sheet", "type": "Document", "description": "Theatre sponge count sheet for 4 June recording twenty sponges in and twenty out, signed by Sister Lata",
+     "authenticity_score": 0.55, "supports_fact": "f_count_done", "custodian": "Sunrise Hospital medical records", "persuasiveness_score": 0.7, "time_elapsed_days": 145, "offered_by": "Defendant"},
+    {"id": "e_ot_register", "type": "Document", "description": "Operation theatre register listing Dr Mehta as surgeon in Operation Theatre 3 from 10:05 to 11:40",
+     "authenticity_score": 0.8, "supports_fact": "f_count_done", "custodian": "Sunrise Hospital theatre office", "persuasiveness_score": 0.5, "time_elapsed_days": 145,
+     "event_time": "10:05-11:40", "location": "Operation Theatre 3", "subject": "Dr Mehta", "offered_by": "Defendant"},
+    {"id": "e_mehta", "type": "Testimony", "description": "Dr Mehta: I counted the sponges and closed the wound myself; the count was correct",
+     "authenticity_score": 1.0, "supports_fact": "f_count_done", "contradicts_fact": "f_count_skipped", "source_witness_id": "w_mehta", "persuasiveness_score": 0.75, "time_elapsed_days": 145, "opportunity_to_observe_score": 0.9, "offered_by": "Defendant"},
+    {"id": "e_rao", "type": "Testimony", "description": "Dr Rao: the count sheet records twenty in and twenty out, so the count was correct",
+     "authenticity_score": 1.0, "supports_fact": "f_count_done", "source_witness_id": "w_rao", "persuasiveness_score": 0.6, "time_elapsed_days": 145, "opportunity_to_observe_score": 0.8, "proves_contents_of": "e_count_sheet", "offered_by": "Defendant"},
+    {"id": "e_lotus_record", "type": "Document", "description": "Lotus Clinic record of a port-site wound dressing on Meera on 20 June",
+     "authenticity_score": 0.85, "supports_fact": "f_second_surgery", "custodian": "Lotus Clinic", "persuasiveness_score": 0.5, "time_elapsed_days": 129, "opportunity_to_observe_score": 0.4, "offered_by": "Defendant"},
+    {"id": "e_late_xray", "type": "Digital", "description": "Abdominal X-ray said to be from 10 June showing no sponge, first produced by the defence on the day of the hearing",
+     "authenticity_score": 0.6, "supports_fact": "f_second_surgery", "custodian": "Sunrise Hospital radiology", "persuasiveness_score": 0.8, "time_elapsed_days": 139, "disclosed_before_hearing": false, "offered_by": "Defendant"},
+    {"id": "e_bhatt", "type": "Testimony", "description": "Dr Bhatt: a sponge can be left in any later procedure such as at Lotus Clinic on 20 June",
+     "authenticity_score": 1.0, "supports_fact": "f_second_surgery", "contradicts_fact": "f_first_surgery", "source_witness_id": "w_bhatt", "persuasiveness_score": 0.65, "time_elapsed_days": 30, "opportunity_to_observe_score": 0.7, "offered_by": "Defendant"},
+    {"id": "e_hba1c", "type": "Document", "description": "Lab report: Meera's HbA1c was 9.8 percent on admission, showing poorly controlled diabetes",
+     "authenticity_score": 0.9, "supports_fact": "f_diabetes", "custodian": "Sunrise Hospital laboratory", "persuasiveness_score": 0.55, "time_elapsed_days": 145, "offered_by": "Defendant"}
+  ],
+  "arguments": [
+    {"id": "p1", "side": "Plaintiff", "claim": "A Sunrise-tagged sponge was left inside Meera during Dr Mehta's operation",
+     "supported_by_evidence_ids": ["e_ct_scan", "e_kapoor", "e_histopath"], "fact_ids": ["f_retained", "f_first_surgery"],
+     "legal_issue": "foreign body surgical sponge left inside patient after operation res ipsa loquitur medical negligence"},
+    {"id": "p2", "side": "Plaintiff", "claim": "Dr Mehta left before closing and the sponge count was never done",
+     "supported_by_evidence_ids": ["e_lata", "e_cctv", "e_ramesh", "e_audit_copy"], "fact_ids": ["f_count_skipped"],
+     "legal_issue": "surgeon breach of duty of care leaving operation to junior doctor without supervision"},
+    {"id": "p3", "side": "Plaintiff", "claim": "The retained sponge caused the abscess and the second operation",
+     "supported_by_evidence_ids": ["e_sen"], "fact_ids": ["f_harm"],
+     "legal_issue": "causation of injury and compensation for deficiency in medical service"},
+    {"id": "p4", "side": "Plaintiff", "claim": "Dr Mehta and the hospital have admitted the mistake",
+     "supported_by_evidence_ids": ["e_phone_recording", "e_insurer_letter"], "fact_ids": ["f_negligent"],
+     "legal_issue": "admission of negligence by doctor electronic recording as evidence"},
+    {"id": "d1", "side": "Defendant", "claim": "The sponge count was properly done and recorded at closing",
+     "supported_by_evidence_ids": ["e_count_sheet", "e_ot_register", "e_mehta", "e_rao"], "fact_ids": ["f_count_done"],
+     "legal_issue": "doctor not negligent when he follows accepted medical practice Bolam test"},
+    {"id": "d2", "side": "Defendant", "claim": "The sponge entered during the later procedure at Lotus Clinic",
+     "supported_by_evidence_ids": ["e_lotus_record", "e_late_xray", "e_bhatt"], "fact_ids": ["f_second_surgery"],
+     "legal_issue": "intervening act of a third party breaks the chain of causation medical negligence"},
+    {"id": "d3", "side": "Defendant", "claim": "Meera's uncontrolled diabetes, not any sponge, caused the abscess",
+     "supported_by_evidence_ids": ["e_hba1c"], "fact_ids": ["f_diabetes"],
+     "legal_issue": "complication caused by patient's own pre-existing condition not negligence of doctor"}
+  ],
+  "setting_rules": [
+    {"id": "rule_vmc_surg_7", "kind": "setting_rule", "act": "Veridia Medical Council Surgical Safety Code (fictional)", "section": "Rule 7",
+     "text": "Before any body cavity is closed, the scrub nurse must count all sponges aloud with the operating surgeon, and the surgeon in charge remains responsible for the count even when a junior closes the wound.",
+     "elements": ["f_count_skipped", "f_first_surgery"], "favours": null},
+    {"id": "rule_vcp_2", "kind": "setting_rule", "act": "Veridia Patient Protection Act (fictional)", "section": "Section 2(11)",
+     "text": "A hospital or doctor who leaves a foreign object in a patient's body, which then causes harm, has given deficient service and must pay compensation for the harm.",
+     "elements": ["f_retained", "f_harm"], "favours": null}
+  ],
+  "precedents": [
+    {"id": "prec_anand_2015", "kind": "fictional_case", "act": "High Court of Veridia (fictional)", "section": "Anand v. Riverside Hospital (2015)",
+     "text": "A surgical sponge found inside a patient's body speaks for itself: once the plaintiff shows it came from the operation, the surgeon must prove that a proper count was done.",
+     "favours": "Plaintiff"},
+    {"id": "prec_gokhale_2017", "kind": "fictional_case", "act": "High Court of Veridia (fictional)", "section": "Gokhale v. Pillai (2017)",
+     "text": "A count sheet completed after the operation, by a nurse who did not complete the count in theatre, is not proof that the count was done.",
+     "favours": "Plaintiff"},
+    {"id": "prec_desai_2019", "kind": "fictional_case", "act": "High Court of Veridia (fictional)", "section": "Desai v. Fernandes (2019)",
+     "text": "A doctor who follows practice accepted by a responsible body of surgeons is not negligent merely because a complication occurs.",
+     "favours": "Defendant"},
+    {"id": "prec_noronha_2021", "kind": "fictional_case", "act": "High Court of Veridia (fictional)", "section": "Noronha v. Lakeview Clinic (2021)",
+     "text": "Where a later procedure by another provider could have introduced the foreign body, the first surgeon is not liable unless the object is traced to his operation.",
+     "favours": "Defendant"}
+  ]
+}

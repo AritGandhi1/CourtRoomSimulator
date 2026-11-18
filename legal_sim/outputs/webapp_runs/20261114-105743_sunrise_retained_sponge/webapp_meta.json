@@ -1,0 +1,19 @@
+{
+  "id": "20261114-105743_sunrise_retained_sponge",
+  "case_file": "C:\\Users\\aritg\\Downloads\\legal_sim_from_server\\legal_sim\\cases\\sunrise_retained_sponge.json",
+  "command": [
+    "C:\\Users\\aritg\\Downloads\\legal_sim_from_server\\legal_sim\\main.py",
+    "--case",
+    "C:\\Users\\aritg\\Downloads\\legal_sim_from_server\\legal_sim\\cases\\sunrise_retained_sponge.json",
+    "--skip-analysis",
+    "--llm",
+    "auto",
+    "--out-dir",
+    "C:\\Users\\aritg\\Downloads\\legal_sim_from_server\\legal_sim\\outputs\\webapp_runs\\20261114-105743_sunrise_retained_sponge",
+    "--standard",
+    "serious"
+  ],
+  "started": 1794634063.8396227,
+  "llm": "auto",
+  "model": ""
+}

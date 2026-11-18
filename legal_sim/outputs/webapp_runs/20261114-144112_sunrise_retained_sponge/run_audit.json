@@ -1,0 +1,1527 @@
+{
+  "evidence_links": [
+    {
+      "evidence": "e_ct_scan",
+      "case": [
+        "f_retained",
+        null
+      ],
+      "proposed": [
+        "f_retained",
+        null
+      ],
+      "source": "case file",
+      "agree": false,
+      "flag": "rules said f_first_surgery / f_second_surgery; case file kept, check by hand"
+    },
+    {
+      "evidence": "e_kapoor",
+      "case": [
+        "f_retained",
+        null
+      ],
+      "proposed": [
+        "f_retained",
+        null
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_histopath",
+      "case": [
+        "f_first_surgery",
+        "f_second_surgery"
+      ],
+      "proposed": [
+        "f_first_surgery",
+        "f_second_surgery"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_sen",
+      "case": [
+        "f_harm",
+        "f_diabetes"
+      ],
+      "proposed": [
+        "f_harm",
+        "f_diabetes"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_lata",
+      "case": [
+        "f_count_skipped",
+        "f_count_done"
+      ],
+      "proposed": [
+        "f_count_skipped",
+        "f_count_done"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_cctv",
+      "case": [
+        "f_count_skipped",
+        "f_count_done"
+      ],
+      "proposed": [
+        "f_count_skipped",
+        "f_count_done"
+      ],
+      "source": "case file",
+      "agree": false,
+      "flag": "rules said f_first_surgery / f_second_surgery; case file kept, check by hand"
+    },
+    {
+      "evidence": "e_ramesh",
+      "case": [
+        "f_count_skipped",
+        "f_count_done"
+      ],
+      "proposed": [
+        "f_count_skipped",
+        "f_count_done"
+      ],
+      "source": "case file",
+      "agree": false,
+      "flag": "rules said f_harm / f_diabetes; case file kept, check by hand"
+    },
+    {
+      "evidence": "e_audit_copy",
+      "case": [
+        "f_count_skipped",
+        "f_count_done"
+      ],
+      "proposed": [
+        "f_count_skipped",
+        "f_count_done"
+      ],
+      "source": "case file",
+      "agree": false,
+      "flag": "rules said f_first_surgery / f_second_surgery; case file kept, check by hand"
+    },
+    {
+      "evidence": "e_phone_recording",
+      "case": [
+        "f_negligent",
+        null
+      ],
+      "proposed": [
+        "f_negligent",
+        null
+      ],
+      "source": "case file",
+      "agree": false,
+      "flag": "rules said f_first_surgery / f_second_surgery; case file kept, check by hand"
+    },
+    {
+      "evidence": "e_insurer_letter",
+      "case": [
+        "f_negligent",
+        null
+      ],
+      "proposed": [
+        "f_negligent",
+        null
+      ],
+      "source": "case file",
+      "agree": false,
+      "flag": "rules said f_first_surgery / f_second_surgery; case file kept, check by hand"
+    },
+    {
+      "evidence": "e_count_sheet",
+      "case": [
+        "f_count_done",
+        "f_count_skipped"
+      ],
+      "proposed": [
+        "f_count_done",
+        "f_count_skipped"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_ot_register",
+      "case": [
+        "f_count_done",
+        "f_count_skipped"
+      ],
+      "proposed": [
+        "f_count_done",
+        "f_count_skipped"
+      ],
+      "source": "case file",
+      "agree": false,
+      "flag": "rules said f_count_skipped / f_count_done; case file kept, check by hand"
+    },
+    {
+      "evidence": "e_mehta",
+      "case": [
+        "f_count_done",
+        "f_count_skipped"
+      ],
+      "proposed": [
+        "f_count_done",
+        "f_count_skipped"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_rao",
+      "case": [
+        "f_count_done",
+        "f_count_skipped"
+      ],
+      "proposed": [
+        "f_count_done",
+        "f_count_skipped"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_lotus_record",
+      "case": [
+        "f_second_surgery",
+        "f_first_surgery"
+      ],
+      "proposed": [
+        "f_second_surgery",
+        "f_first_surgery"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_late_xray",
+      "case": [
+        "f_second_surgery",
+        "f_first_surgery"
+      ],
+      "proposed": [
+        "f_second_surgery",
+        "f_first_surgery"
+      ],
+      "source": "case file",
+      "agree": false,
+      "flag": "rules said f_first_surgery / f_second_surgery; case file kept, check by hand"
+    },
+    {
+      "evidence": "e_bhatt",
+      "case": [
+        "f_second_surgery",
+        "f_first_surgery"
+      ],
+      "proposed": [
+        "f_second_surgery",
+        "f_first_surgery"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    },
+    {
+      "evidence": "e_hba1c",
+      "case": [
+        "f_diabetes",
+        "f_harm"
+      ],
+      "proposed": [
+        "f_diabetes",
+        "f_harm"
+      ],
+      "source": "case file (rules agree)",
+      "agree": true,
+      "flag": ""
+    }
+  ],
+  "hearing": [
+    {
+      "phase": "Opening",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "This court will hear Sunrise Hospital Retained-Sponge Negligence. Meera Iyer, a 46-year-old schoolteacher, had her gallbladder removed by Dr Mehta at Sunrise Hospital, Nagpur, on 4 June. She was discharged on 7 June but developed fever and abdominal pain. A CT scan on 2 July showed a surgical sponge inside her abdomen, and on 5 July Dr Sen at City Care Clinic removed it from a pus-filled abscess. Meera says Dr Mehta left the operating theatre before the wound was closed, the sponge count was never done, and she needed a second operation and six weeks off work. Dr Mehta says he personally counted and closed, that the sponge must have entered during a dressing procedure at Lotus Clinic on 20 June, and that her uncontrolled diabetes caused the abscess. The burden of proof is on the plaintiff.",
+      "final": "This court will hear Sunrise Hospital Retained-Sponge Negligence. Meera Iyer, a 46-year-old schoolteacher, had her gallbladder removed by Dr Mehta at Sunrise Hospital, Nagpur, on 4 June. She was discharged on 7 June but developed fever and abdominal pain. A CT scan on 2 July showed a surgical sponge inside her abdomen, and on 5 July Dr Sen at City Care Clinic removed it from a pus-filled abscess. Meera says Dr Mehta left the operating theatre before the wound was closed, the sponge count was never done, and she needed a second operation and six weeks off work. Dr Mehta says he personally counted and closed, that the sponge must have entered during a dressing procedure at Lotus Clinic on 20 June, and that her uncontrolled diabetes caused the abscess. The burden of proof is on the plaintiff.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Opening",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "The plaintiff will prove this: A Sunrise-tagged sponge was left inside Meera during Dr Mehta's operation [p1], relying on e_ct_scan, e_kapoor, e_histopath and Anand v. Riverside Hospital (2015). We will also show this: Dr Mehta left before closing and the sponge count was never done [p2].",
+      "final": "The plaintiff will prove this: A Sunrise-tagged sponge was left inside Meera during Dr Mehta's operation [p1], relying on e_ct_scan, e_kapoor, e_histopath and Anand v. Riverside Hospital (2015). We will also show this: Dr Mehta left before closing and the sponge count was never done [p2].",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "p1",
+        "p2",
+        "prec_anand_2015"
+      ]
+    },
+    {
+      "phase": "Opening",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Minimax (depth 3, belief scoring) expected exchange: p1 -> d2 -> p2, score -0.031",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Opening",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Evidence minimax (2 lead exhibits each): P:e_lata -> D:e_ot_register -> P:e_cctv -> D:e_hba1c, score +0.053",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Opening",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "The defence case is this: The sponge count was properly done and recorded at closing [d1]. The plaintiff must prove its case; see Malay Kumar Ganguly V. Dr. Sukumar Mukherjee And Others (C (2009), Supreme Court, paras 1-1.",
+      "final": "The defence case is this: The sponge count was properly done and recorded at closing [d1]. The plaintiff must prove its case; see Malay Kumar Ganguly V. Dr. Sukumar Mukherjee And Others (C (2009), Supreme Court, paras 1-1.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "d1",
+        "chroma:2009_13_1_123_EN:1"
+      ]
+    },
+    {
+      "phase": "Opening",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "The defence case is this: The sponge entered during the later procedure at Lotus Clinic [d2]. The plaintiff must prove its case; see Malay Kumar Ganguly V. Dr. Sukumar Mukherjee And Others (C (2009), Supreme Court, paras 1-1.",
+      "final": "The defence case is this: The sponge entered during the later procedure at Lotus Clinic [d2]. The plaintiff must prove its case; see Malay Kumar Ganguly V. Dr. Sukumar Mukherjee And Others (C (2009), Supreme Court, paras 1-1.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "d2",
+        "chroma:2009_13_1_123_EN:1"
+      ]
+    },
+    {
+      "phase": "Opening",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "The defence case is this: Meera's uncontrolled diabetes, not any sponge, caused the abscess [d3]. The plaintiff must prove its case; see SC case 2025_10_26_43_EN (2025), paras 1-1.",
+      "final": "The defence case is this: Meera's uncontrolled diabetes, not any sponge, caused the abscess [d3]. The plaintiff must prove its case; see SC case 2025_10_26_43_EN (2025), paras 1-1.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "d3",
+        "chroma:2025_10_26_43_EN:1"
+      ]
+    },
+    {
+      "phase": "Opening",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Plaintiff plans at start: Establish(f_retained): 7 steps, Establish(f_first_surgery): unreachable (best 58.1%), Establish(f_count_skipped): unreachable (best 53.4%), Establish(f_harm): unreachable (best 49.0%), Establish(f_negligent): unreachable (best 36.4%)",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Opening",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Defendant plans at start: Establish(f_count_done): unreachable (best 54.6%), Establish(f_second_surgery): unreachable (best 49.8%), Establish(f_diabetes): unreachable (best 51.0%)",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "Sister Lata, please tell the court what you know about this: Sister Lata: Dr Mehta left before closing, the final count was never completed and one sponge was short.",
+      "final": "Sister Lata, please tell the court what you know about this: Sister Lata: Dr Mehta left before closing, the final count was never completed and one sponge was short.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_lata"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Sister Lata (scrub nurse)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "Dr Mehta left the theatre at about 11:15, before closing, and Dr Rao closed the wound. The final count was never completed and I was one sponge short. The count sheet was filled in later that evening.",
+      "final": "Dr Mehta left the theatre at about 11:15, before closing, and Dr Rao closed the wound. The final count was never completed and I was one sponge short. The count sheet was filled in later that evening.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_lata"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "I tender e_lata: Sister Lata: Dr Mehta left before closing, the final count was never completed and one sponge was short.",
+      "final": "I tender e_lata: Sister Lata: Dr Mehta left before closing, the final count was never completed and one sponge was short.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_lata"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_lata admitted. P(f_count_skipped) 50.0% -> 60.2%; P(f_count_done) 50.0% -> 39.8%; P(f_negligent) 36.1% -> 37.7%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "No questions for this witness.",
+      "final": "No questions for this witness.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "I tender e_histopath: Pathology report on the removed object: cotton gauze sponge with sewn-in Sunrise Hospital batch tag SH-0604.",
+      "final": "I tender e_histopath: Pathology report on the removed object: cotton gauze sponge with sewn-in Sunrise Hospital batch tag SH-0604.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_histopath"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_histopath admitted. P(f_first_surgery) 50.0% -> 65.2%; P(f_second_surgery) 50.0% -> 34.8%; P(f_negligent) 37.7% -> 42.9%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "I tender e_cctv: Hospital CCTV still: Dr Mehta entering Operation Theatre 1 in the emergency wing at 11:15 on 4 June.",
+      "final": "I tender e_cctv: Hospital CCTV still: Dr Mehta entering Operation Theatre 1 in the emergency wing at 11:15 on 4 June.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_cctv"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_cctv admitted. P(f_count_skipped) 60.2% -> 72.9%; P(f_count_done) 39.8% -> 27.1%; P(f_negligent) 42.9% -> 44.9%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "I tender e_audit_copy: Internal infection-control audit noting missing sponge counts in June, copied from the hospital server without permission by Meera's cousin.",
+      "final": "I tender e_audit_copy: Internal infection-control audit noting missing sponge counts in June, copied from the hospital server without permission by Meera's cousin.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_audit_copy"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "Objection to e_audit_copy: procedure. See Section 3 (IEA s.5), Bharatiya Sakshya Adhiniyam, 2023.",
+      "final": "Objection to e_audit_copy: procedure. See Section 3 (IEA s.5), Bharatiya Sakshya Adhiniyam, 2023.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_audit_copy",
+        "bsa_s3"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "Objection sustained. e_audit_copy is excluded (procedure) under Section 3 (IEA s.5), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "final": "Objection sustained. e_audit_copy is excluded (procedure) under Section 3 (IEA s.5), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_audit_copy",
+        "bsa_s3"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_audit_copy excluded and not counted.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "I tender e_phone_recording: Phone recording made by Ramesh in which a voice said to be Dr Mehta says mistakes happen in a rush, with no certificate.",
+      "final": "I tender e_phone_recording: Phone recording made by Ramesh in which a voice said to be Dr Mehta says mistakes happen in a rush, with no certificate.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_phone_recording"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "Objection to e_phone_recording: electronic-record certificate. See Section 63 (IEA s.65B), Bharatiya Sakshya Adhiniyam, 2023.",
+      "final": "Objection to e_phone_recording: electronic-record certificate. See Section 63 (IEA s.65B), Bharatiya Sakshya Adhiniyam, 2023.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_phone_recording",
+        "bsa_s63"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "Objection sustained. e_phone_recording is excluded (electronic-record certificate) under Section 63 (IEA s.65B), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "final": "Objection sustained. e_phone_recording is excluded (electronic-record certificate) under Section 63 (IEA s.65B), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_phone_recording",
+        "bsa_s63"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_phone_recording excluded and not counted.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "I tender e_insurer_letter: Letter from Sunrise Hospital's lawyer to its insurer giving legal advice on likely liability.",
+      "final": "I tender e_insurer_letter: Letter from Sunrise Hospital's lawyer to its insurer giving legal advice on likely liability.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_insurer_letter"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "Objection to e_insurer_letter: privilege. See Section 132 (IEA s.126), Bharatiya Sakshya Adhiniyam, 2023.",
+      "final": "Objection to e_insurer_letter: privilege. See Section 132 (IEA s.126), Bharatiya Sakshya Adhiniyam, 2023.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_insurer_letter",
+        "bsa_s132"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "Objection sustained. e_insurer_letter is excluded (privilege) under Section 132 (IEA s.126), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "final": "Objection sustained. e_insurer_letter is excluded (privilege) under Section 132 (IEA s.126), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_insurer_letter",
+        "bsa_s132"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_insurer_letter excluded and not counted.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "Dr Kapoor, please tell the court what you know about this: CT scan images of 2 July showing a radio-opaque sponge marker in the gallbladder bed, with a s.63 certificate; Dr Kapoor: the CT shows a gauze sponge inside her abdomen.",
+      "final": "Dr Kapoor, please tell the court what you know about this: CT scan images of 2 July showing a radio-opaque sponge marker in the gallbladder bed, with a s.63 certificate; Dr Kapoor: the CT shows a gauze sponge inside her abdomen.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_ct_scan",
+        "e_kapoor"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Dr Kapoor (radiologist)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "The CT scan of 2 July shows a radio-opaque marker of a gauze sponge inside her abdomen, in the gallbladder bed. It is a foreign body with fluid around it. I signed the report and the certificate for the images.",
+      "final": "The CT scan of 2 July shows a radio-opaque marker of a gauze sponge inside her abdomen, in the gallbladder bed. It is a foreign body with fluid around it. I signed the report and the certificate for the images.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_ct_scan",
+        "e_kapoor"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "I tender e_ct_scan: CT scan images of 2 July showing a radio-opaque sponge marker in the gallbladder bed, with a s.63 certificate.",
+      "final": "I tender e_ct_scan: CT scan images of 2 July showing a radio-opaque sponge marker in the gallbladder bed, with a s.63 certificate.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_ct_scan"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_ct_scan admitted. P(f_retained) 50.0% -> 65.6%; P(f_negligent) 44.9% -> 52.8%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "I tender e_kapoor: Dr Kapoor: the CT shows a gauze sponge inside her abdomen.",
+      "final": "I tender e_kapoor: Dr Kapoor: the CT shows a gauze sponge inside her abdomen.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_kapoor"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_kapoor admitted. P(f_retained) 65.6% -> 80.3%; P(f_negligent) 52.8% -> 60.2%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "No questions for this witness.",
+      "final": "No questions for this witness.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "Dr Sen, please tell the court what you know about this: Dr Sen: I removed a sponge wrapped in a pus-filled abscess deep in the gallbladder bed; it caused the infection.",
+      "final": "Dr Sen, please tell the court what you know about this: Dr Sen: I removed a sponge wrapped in a pus-filled abscess deep in the gallbladder bed; it caused the infection.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_sen"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Dr Sen (surgeon at City Care Clinic)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "On 5 July I had to operate and found a gauze sponge with an abscess around it, deep in the gallbladder bed. The pus was wrapped around the sponge, and the sponge caused the infection. It still carried a Sunrise batch tag SH-0604.",
+      "final": "On 5 July I had to operate and found a gauze sponge with an abscess around it, deep in the gallbladder bed. The pus was wrapped around the sponge, and the sponge caused the infection. It still carried a Sunrise batch tag SH-0604.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_sen"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "I tender e_sen: Dr Sen: I removed a sponge wrapped in a pus-filled abscess deep in the gallbladder bed; it caused the infection.",
+      "final": "I tender e_sen: Dr Sen: I removed a sponge wrapped in a pus-filled abscess deep in the gallbladder bed; it caused the infection.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_sen"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_sen admitted. P(f_harm) 50.0% -> 65.2%; P(f_diabetes) 50.0% -> 34.8%; P(f_negligent) 60.2% -> 63.6%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "No questions for this witness.",
+      "final": "No questions for this witness.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "Ramesh, please tell the court what you know about this: Ramesh: a ward boy told me the nurses said one sponge was missing.",
+      "final": "Ramesh, please tell the court what you know about this: Ramesh: a ward boy told me the nurses said one sponge was missing.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_ramesh"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ramesh (Meera's husband)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "A ward boy told me that the nurses said one sponge was missing after the operation.",
+      "final": "A ward boy told me that the nurses said one sponge was missing after the operation.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_ramesh"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "I tender e_ramesh: Ramesh: a ward boy told me the nurses said one sponge was missing.",
+      "final": "I tender e_ramesh: Ramesh: a ward boy told me the nurses said one sponge was missing.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_ramesh"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "Objection to e_ramesh: hearsay. See Section 55 (IEA s.60), Bharatiya Sakshya Adhiniyam, 2023.",
+      "final": "Objection to e_ramesh: hearsay. See Section 55 (IEA s.60), Bharatiya Sakshya Adhiniyam, 2023.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_ramesh",
+        "bsa_s55"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "Objection sustained. e_ramesh is excluded (hearsay) under Section 55 (IEA s.60), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "final": "Objection sustained. e_ramesh is excluded (hearsay) under Section 55 (IEA s.60), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_ramesh",
+        "bsa_s55"
+      ]
+    },
+    {
+      "phase": "Plaintiff case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_ramesh excluded and not counted.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "I tender e_count_sheet: Theatre sponge count sheet for 4 June recording twenty sponges in and twenty out, signed by Sister Lata.",
+      "final": "I tender e_count_sheet: Theatre sponge count sheet for 4 June recording twenty sponges in and twenty out, signed by Sister Lata.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_count_sheet"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_count_sheet admitted. P(f_count_skipped) 72.9% -> 66.1%; P(f_count_done) 27.1% -> 33.9%; P(f_negligent) 63.6% -> 62.5%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "I tender e_ot_register: Operation theatre register listing Dr Mehta as surgeon in Operation Theatre 3 from 10:05 to 11:40.",
+      "final": "I tender e_ot_register: Operation theatre register listing Dr Mehta as surgeon in Operation Theatre 3 from 10:05 to 11:40.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_ot_register"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_ot_register admitted. P(f_count_skipped) 66.1% -> 54.9%; P(f_count_done) 33.9% -> 45.1%; P(f_negligent) 62.5% -> 60.6%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "I tender e_lotus_record: Lotus Clinic record of a port-site wound dressing on Meera on 20 June.",
+      "final": "I tender e_lotus_record: Lotus Clinic record of a port-site wound dressing on Meera on 20 June.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_lotus_record"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_lotus_record admitted. P(f_first_surgery) 65.2% -> 60.2%; P(f_second_surgery) 34.8% -> 39.8%; P(f_negligent) 60.6% -> 58.6%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "I tender e_late_xray: Abdominal X-ray said to be from 10 June showing no sponge, first produced by the defence on the day of the hearing.",
+      "final": "I tender e_late_xray: Abdominal X-ray said to be from 10 June showing no sponge, first produced by the defence on the day of the hearing.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_late_xray"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "Objection to e_late_xray: procedure. See Section 3 (IEA s.5), Bharatiya Sakshya Adhiniyam, 2023.",
+      "final": "Objection to e_late_xray: procedure. See Section 3 (IEA s.5), Bharatiya Sakshya Adhiniyam, 2023.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_late_xray",
+        "bsa_s3"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "Objection sustained. e_late_xray is excluded (procedure) under Section 3 (IEA s.5), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "final": "Objection sustained. e_late_xray is excluded (procedure) under Section 3 (IEA s.5), Bharatiya Sakshya Adhiniyam, 2023. The court will not consider it.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_late_xray",
+        "bsa_s3"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_late_xray excluded and not counted.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "I tender e_hba1c: Lab report: Meera's HbA1c was 9.8 percent on admission, showing poorly controlled diabetes.",
+      "final": "I tender e_hba1c: Lab report: Meera's HbA1c was 9.8 percent on admission, showing poorly controlled diabetes.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_hba1c"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_hba1c admitted. P(f_harm) 65.2% -> 49.0%; P(f_diabetes) 34.8% -> 51.0%; P(f_negligent) 58.6% -> 54.7%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "Dr Mehta, please tell the court what you know about this: Dr Mehta: I counted the sponges and closed the wound myself; the count was correct.",
+      "final": "Dr Mehta, please tell the court what you know about this: Dr Mehta: I counted the sponges and closed the wound myself; the count was correct.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_mehta"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Dr Mehta (operating surgeon)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "I counted the sponges and closed the wound myself. The count was correct. Her poorly controlled diabetes explains the infection.",
+      "final": "I counted the sponges and closed the wound myself. The count was correct. Her poorly controlled diabetes explains the infection.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_mehta"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "I tender e_mehta: Dr Mehta: I counted the sponges and closed the wound myself; the count was correct.",
+      "final": "I tender e_mehta: Dr Mehta: I counted the sponges and closed the wound myself; the count was correct.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_mehta"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_mehta admitted. P(f_count_skipped) 54.9% -> 51.7%; P(f_count_done) 45.1% -> 48.3%; P(f_negligent) 54.7% -> 54.2%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "Dr Mehta, you are described as operating surgeon. Are you really neutral in this case?",
+      "final": "Dr Mehta, you are described as operating surgeon. Are you really neutral in this case?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_mehta",
+        "bsa_s158"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Dr Mehta (operating surgeon)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "I accept I was called to Theatre 1 at about 11:15 and left before the final closure. Dr Rao closed, and I did not see the final count myself.",
+      "final": "I accept I was called to Theatre 1 at about 11:15 and left before the final closure. Dr Rao closed, and I did not see the final count myself.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_mehta"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Dr Mehta was impeached on cross-examination. P(f_count_skipped) 51.7% -> 54.5%; P(f_count_done) 48.3% -> 45.5%; P(f_negligent) 54.2% -> 54.7%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-planning (Defendant) after 'Dr Mehta was impeached on cross-examination': Establish(f_count_done) was unreachable (best 54.6%), now unreachable (best 51.6%)",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "Dr Mehta, on re-examination: what can you tell the court for certain?",
+      "final": "Dr Mehta, on re-examination: what can you tell the court for certain?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_mehta"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Dr Mehta (operating surgeon)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "Dr Mehta performed the laparoscopic part of the operation, which had to be converted to an open procedure.",
+      "final": "Dr Mehta performed the laparoscopic part of the operation, which had to be converted to an open procedure.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_mehta"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-examination of Dr Mehta: clarification only, no new evidence, beliefs unchanged.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "Dr Bhatt, please tell the court what you know about this: Dr Bhatt: a sponge can be left in any later procedure such as at Lotus Clinic on 20 June.",
+      "final": "Dr Bhatt, please tell the court what you know about this: Dr Bhatt: a sponge can be left in any later procedure such as at Lotus Clinic on 20 June.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_bhatt"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Dr Bhatt (defence expert, general surgeon)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "A sponge can be left in any later procedure, such as at Lotus Clinic on 20 June. Her diabetes and high HbA1c make an abscess likely without any sponge.",
+      "final": "A sponge can be left in any later procedure, such as at Lotus Clinic on 20 June. Her diabetes and high HbA1c make an abscess likely without any sponge.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_bhatt"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "I tender e_bhatt: Dr Bhatt: a sponge can be left in any later procedure such as at Lotus Clinic on 20 June.",
+      "final": "I tender e_bhatt: Dr Bhatt: a sponge can be left in any later procedure such as at Lotus Clinic on 20 June.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_bhatt"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_bhatt admitted. P(f_first_surgery) 60.2% -> 50.2%; P(f_second_surgery) 39.8% -> 49.8%; P(f_negligent) 54.7% -> 50.6%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "Dr Bhatt, how much of what you described did you actually see or check yourself?",
+      "final": "Dr Bhatt, how much of what you described did you actually see or check yourself?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_bhatt",
+        "bsa_s158"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Dr Bhatt (defence expert, general surgeon)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "I have not examined the sponge. If it carries a Sunrise batch tag and lay deep in the gallbladder bed, a shallow skin dressing could not have put it there.",
+      "final": "I have not examined the sponge. If it carries a Sunrise batch tag and lay deep in the gallbladder bed, a shallow skin dressing could not have put it there.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_bhatt"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Dr Bhatt clarified on cross-examination. P(f_first_surgery) 50.2% -> 58.1%; P(f_second_surgery) 49.8% -> 41.9%; P(f_negligent) 50.6% -> 53.8%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-planning (Defendant) after 'Dr Bhatt clarified on cross-examination': Establish(f_second_surgery) was unreachable (best 49.8%), now unreachable (best 41.9%)",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "Dr Bhatt, on re-examination: what can you tell the court for certain?",
+      "final": "Dr Bhatt, on re-examination: what can you tell the court for certain?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_bhatt"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Dr Bhatt (defence expert, general surgeon)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "He says a foreign body can be introduced in any later procedure, such as the Lotus Clinic dressing on 20 June, and that uncontrolled diabetes often causes abdominal abscesses.",
+      "final": "He says a foreign body can be introduced in any later procedure, such as the Lotus Clinic dressing on 20 June, and that uncontrolled diabetes often causes abdominal abscesses.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_bhatt"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-examination of Dr Bhatt: clarification only, no new evidence, beliefs unchanged.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "Dr Rao, please tell the court what you know about this: Dr Rao: the count sheet records twenty in and twenty out, so the count was correct.",
+      "final": "Dr Rao, please tell the court what you know about this: Dr Rao: the count sheet records twenty in and twenty out, so the count was correct.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_rao"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Dr Rao (surgical resident)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "The count sheet records twenty in and twenty out, so the count was correct when I closed.",
+      "final": "The count sheet records twenty in and twenty out, so the count was correct when I closed.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_rao"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "I tender e_rao: Dr Rao: the count sheet records twenty in and twenty out, so the count was correct.",
+      "final": "I tender e_rao: Dr Rao: the count sheet records twenty in and twenty out, so the count was correct.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_rao"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "e_rao admitted. P(f_count_skipped) 54.5% -> 48.4%; P(f_count_done) 45.5% -> 51.6%; P(f_negligent) 53.8% -> 52.8%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "Dr Rao, you are described as surgical resident. Are you really neutral in this case?",
+      "final": "Dr Rao, you are described as surgical resident. Are you really neutral in this case?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_rao",
+        "bsa_s158"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Dr Rao (surgical resident)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "I did not do the count myself. Sister Lata mentioned it was one short, and I relied on the sheet afterwards.",
+      "final": "I did not do the count myself. Sister Lata mentioned it was one short, and I relied on the sheet afterwards.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_rao"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Dr Rao was impeached on cross-examination. P(f_count_skipped) 48.4% -> 53.4%; P(f_count_done) 51.6% -> 46.6%; P(f_negligent) 52.8% -> 53.6%",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-planning (Defendant) after 'Dr Rao was impeached on cross-examination': Establish(f_count_done) was unreachable (best 51.6%), now unreachable (best 46.6%)",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "Dr Rao, on re-examination: what can you tell the court for certain?",
+      "final": "Dr Rao, on re-examination: what can you tell the court for certain?",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_rao"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "Dr Rao (surgical resident)",
+      "role": "witness who may only speak from their own knowledge",
+      "draft": "He later relied on the count sheet, which he did not fill in himself.",
+      "final": "He later relied on the count sheet, which he did not fill in himself.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_rao"
+      ]
+    },
+    {
+      "phase": "Defendant case",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Re-examination of Dr Rao: clarification only, no new evidence, beliefs unchanged.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Court investigation",
+      "speaker": "Inspector Iyer",
+      "role": "court-appointed investigator",
+      "draft": "Timeline check: e_cctv and e_ot_register place Dr Mehta at Operation Theatre 1 (emergency wing) and Operation Theatre 3 0 minutes apart. These accounts cannot all be true.",
+      "final": "Timeline check: e_cctv and e_ot_register place Dr Mehta at Operation Theatre 1 (emergency wing) and Operation Theatre 3 0 minutes apart. These accounts cannot all be true.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_cctv",
+        "e_ot_register"
+      ]
+    },
+    {
+      "phase": "Court investigation",
+      "speaker": "Inspector Iyer",
+      "role": "court-appointed investigator",
+      "draft": "On f_first_surgery (The sponge was left during Dr Mehta's gallbladder surgery at Sunrise Hospital on 4 June), no further fact-finding step would change the belief. After it, the belief is 58.1%, so the fact remains unresolved.",
+      "final": "On f_first_surgery (The sponge was left during Dr Mehta's gallbladder surgery at Sunrise Hospital on 4 June), no further fact-finding step would change the belief. After it, the belief is 58.1%, so the fact remains unresolved.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "f_first_surgery"
+      ]
+    },
+    {
+      "phase": "Court investigation",
+      "speaker": "Inspector Iyer",
+      "role": "court-appointed investigator",
+      "draft": "On f_count_skipped (The sponge count before closing the wound was not properly done because Dr Mehta left the theatre), no further fact-finding step would change the belief. After it, the belief is 53.4%, so the fact remains unresolved.",
+      "final": "On f_count_skipped (The sponge count before closing the wound was not properly done because Dr Mehta left the theatre), no further fact-finding step would change the belief. After it, the belief is 53.4%, so the fact remains unresolved.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "f_count_skipped"
+      ]
+    },
+    {
+      "phase": "Court investigation",
+      "speaker": "Inspector Iyer",
+      "role": "court-appointed investigator",
+      "draft": "On f_harm (The retained sponge caused the abscess and the second operation), no further fact-finding step would change the belief. After it, the belief is 49.0%, so the fact remains unresolved.",
+      "final": "On f_harm (The retained sponge caused the abscess and the second operation), no further fact-finding step would change the belief. After it, the belief is 49.0%, so the fact remains unresolved.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "f_harm"
+      ]
+    },
+    {
+      "phase": "Court investigation",
+      "speaker": "Inspector Iyer",
+      "role": "court-appointed investigator",
+      "draft": "On f_negligent (Dr Mehta's negligence in the 4 June surgery caused Meera's injury), no further fact-finding step would change the belief. After it, the belief is 53.6%, so the fact remains unresolved.",
+      "final": "On f_negligent (Dr Mehta's negligence in the 4 June surgery caused Meera's injury), no further fact-finding step would change the belief. After it, the belief is 53.6%, so the fact remains unresolved.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "f_negligent"
+      ]
+    },
+    {
+      "phase": "Arguments",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Minimax on the evidence as heard: p1 -> d2 -> p2, score +0.194",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Arguments",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "A Sunrise-tagged sponge was left inside Meera during Dr Mehta's operation [p1]. The facts it needs: f_retained 80.3%, f_first_surgery 58.1%; the rule is Anand v. Riverside Hospital (2015).",
+      "final": "A Sunrise-tagged sponge was left inside Meera during Dr Mehta's operation [p1]. The facts it needs: f_retained 80.3%, f_first_surgery 58.1%; the rule is Anand v. Riverside Hospital (2015).",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "p1",
+        "prec_anand_2015"
+      ]
+    },
+    {
+      "phase": "Arguments",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "In answer to p1: The sponge entered during the later procedure at Lotus Clinic [d2]. The weak point is that f_first_surgery stands at only 58.1%, because e_bhatt points the other way; Desai v. Fernandes (2019) supports this.",
+      "final": "In answer to p1: The sponge entered during the later procedure at Lotus Clinic [d2]. The weak point is that f_first_surgery stands at only 58.1%, because e_bhatt points the other way; Desai v. Fernandes (2019) supports this.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "d2",
+        "p1",
+        "f_first_surgery",
+        "e_bhatt",
+        "prec_desai_2019"
+      ]
+    },
+    {
+      "phase": "Arguments",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "Dr Mehta left before closing and the sponge count was never done [p2]. The facts it needs: f_count_skipped 53.4%; the rule is Dr. P.B. Desai V. State Of Maharashtra & Anr. (C (2013), Supreme Court, paras 1-1.",
+      "final": "Dr Mehta left before closing and the sponge count was never done [p2]. The facts it needs: f_count_skipped 53.4%; the rule is Dr. P.B. Desai V. State Of Maharashtra & Anr. (C (2013), Supreme Court, paras 1-1.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "p2",
+        "chroma:2013_11_863_914_EN:1"
+      ]
+    },
+    {
+      "phase": "Arguments",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "In rebuttal on p1: the answer d2 does not hold. The weak point is that f_second_surgery stands at only 41.9%, and the testimony behind it (e_bhatt) was impeached; Anand v. Riverside Hospital (2015) supports this.",
+      "final": "In rebuttal on p1: the answer d2 does not hold. The weak point is that f_second_surgery stands at only 41.9%, and the testimony behind it (e_bhatt) was impeached; Anand v. Riverside Hospital (2015) supports this.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "p1",
+        "d2",
+        "f_second_surgery",
+        "e_bhatt",
+        "prec_anand_2015"
+      ]
+    },
+    {
+      "phase": "Closing",
+      "speaker": "Ms. Shah",
+      "role": "counsel for the plaintiff Meera Iyer",
+      "draft": "Our strongest point is e_ct_scan. The other side relies on e_hba1c, but it does not carry the case. p1 rests on facts at 46.7%; p2 rests on facts at 53.4%; p3 rests on facts at 49.0%.",
+      "final": "Our strongest point is e_ct_scan. The other side relies on e_hba1c, but it does not carry the case. p1 rests on facts at 46.7%; p2 rests on facts at 53.4%; p3 rests on facts at 49.0%.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_ct_scan",
+        "e_hba1c",
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    {
+      "phase": "Closing",
+      "speaker": "Mr. Menon",
+      "role": "counsel for the defendant Dr Mehta",
+      "draft": "Our strongest point is e_hba1c. The other side relies on e_histopath, but it does not carry the case. d1 rests on facts at 46.6%; d2 rests on facts at 41.9%; d3 rests on facts at 51.0%.",
+      "final": "Our strongest point is e_hba1c. The other side relies on e_histopath, but it does not carry the case. d1 rests on facts at 46.6%; d2 rests on facts at 41.9%; d3 rests on facts at 51.0%.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "e_hba1c",
+        "e_histopath",
+        "d1",
+        "d2",
+        "d3"
+      ]
+    },
+    {
+      "phase": "Closing",
+      "speaker": "[court record]",
+      "role": "system",
+      "draft": "",
+      "final": "Argument p4 has no admissible evidence left and is withdrawn from consideration.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": []
+    },
+    {
+      "phase": "Judgment",
+      "speaker": "Judge Rao",
+      "role": "presiding judge",
+      "draft": "Findings: A surgical sponge was left inside Meera's abdomen [f_retained]: 80.3%; The sponge was left during Dr Mehta's gallbladder surgery at Sunrise Hospital on 4 June [f_first_surgery]: 58.1%; The sponge entered during the dressing procedure at Lotus Clinic on 20 June [f_second_surgery]: 41.9%; The sponge count before closing the wound was not properly done because Dr Mehta left the theatre [f_count_skipped]: 53.4%; The sponge count before closing was properly done and recorded [f_count_done]: 46.6%; The retained sponge caused the abscess and the second operation [f_harm]: 49.0%; Meera's uncontrolled diabetes caused the abscess [f_diabetes]: 51.0%; Dr Mehta's negligence in the 4 June surgery caused Meera's injury [f_negligent]: 53.6%. Excluded and not considered: e_audit_copy, e_phone_recording, e_insurer_letter, e_ramesh, e_late_xray. Plaintiff's strongest argument is p2 (Dr Mehta left before closing and the sponge count was never done; facts 53.4%, law 83.5%). Its major weakness: f_count_skipped stands at only 53.4%, because e_ot_register points the other way; Desai v. Fernandes (2019) supports this. Defence's strongest argument is d3 (Meera's uncontrolled diabetes, not any sponge, caused the abscess; facts 51.0%, law 74.6%). Its major weakness: f_diabetes stands at only 51.0%, because e_sen points the other way; Anand v. Riverside Hospital (2015) supports this. Unresolved: f_first_surgery, f_second_surgery, f_count_skipped, f_count_done, f_harm, f_diabetes, f_negligent. Final claim [f_negligent] (Dr Mehta's negligence in the 4 June surgery caused Meera's injury): 53.6%, from its own evidence 50.0%, adjusted by the facts it depends on (f_retained 80.3%, f_first_surgery 58.1%, f_count_skipped 53.4%, f_harm 49.0%). Standard applied: balance of probabilities with heightened scrutiny for a serious allegation (70%). Recommendation: the claim is not established; f_negligent is below 70%.",
+      "final": "Findings: A surgical sponge was left inside Meera's abdomen [f_retained]: 80.3%; The sponge was left during Dr Mehta's gallbladder surgery at Sunrise Hospital on 4 June [f_first_surgery]: 58.1%; The sponge entered during the dressing procedure at Lotus Clinic on 20 June [f_second_surgery]: 41.9%; The sponge count before closing the wound was not properly done because Dr Mehta left the theatre [f_count_skipped]: 53.4%; The sponge count before closing was properly done and recorded [f_count_done]: 46.6%; The retained sponge caused the abscess and the second operation [f_harm]: 49.0%; Meera's uncontrolled diabetes caused the abscess [f_diabetes]: 51.0%; Dr Mehta's negligence in the 4 June surgery caused Meera's injury [f_negligent]: 53.6%. Excluded and not considered: e_audit_copy, e_phone_recording, e_insurer_letter, e_ramesh, e_late_xray. Plaintiff's strongest argument is p2 (Dr Mehta left before closing and the sponge count was never done; facts 53.4%, law 83.5%). Its major weakness: f_count_skipped stands at only 53.4%, because e_ot_register points the other way; Desai v. Fernandes (2019) supports this. Defence's strongest argument is d3 (Meera's uncontrolled diabetes, not any sponge, caused the abscess; facts 51.0%, law 74.6%). Its major weakness: f_diabetes stands at only 51.0%, because e_sen points the other way; Anand v. Riverside Hospital (2015) supports this. Unresolved: f_first_surgery, f_second_surgery, f_count_skipped, f_count_done, f_harm, f_diabetes, f_negligent. Final claim [f_negligent] (Dr Mehta's negligence in the 4 June surgery caused Meera's injury): 53.6%, from its own evidence 50.0%, adjusted by the facts it depends on (f_retained 80.3%, f_first_surgery 58.1%, f_count_skipped 53.4%, f_harm 49.0%). Standard applied: balance of probabilities with heightened scrutiny for a serious allegation (70%). Recommendation: the claim is not established; f_negligent is below 70%.",
+      "via_llm": false,
+      "rejected": [],
+      "cites": [
+        "f_retained",
+        "f_first_surgery",
+        "f_second_surgery",
+        "f_count_skipped",
+        "f_count_done",
+        "f_harm",
+        "f_diabetes",
+        "f_negligent",
+        "e_audit_copy",
+        "e_phone_recording",
+        "e_insurer_letter",
+        "e_ramesh",
+        "e_late_xray",
+        "p2",
+        "e_ot_register",
+        "prec_desai_2019",
+        "d3",
+        "e_sen",
+        "prec_anand_2015"
+      ]
+    }
+  ],
+  "llm": null,
+  "knowledge_base": "ChromaDB legal_corpus at C:\\Users\\aritg\\Downloads\\legal_sim_from_server\\legal_sim\\chroma_db\\chroma_db (keyword search) + local TF-IDF (knowledge_base/supplementary_authorities.json)"
+}
