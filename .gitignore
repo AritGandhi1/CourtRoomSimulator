@@ -9,14 +9,11 @@ venv/
 .env
 .env.*
 
-# Vector DB (multi-GB, exceeds GitHub 100MB file limit — regenerate locally)
-legal_sim/chroma_db/
-
 # OS / editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 
-# Demo videos (kept local only)
-docs/demo/
+# The submitted Chroma snapshot is tracked explicitly. Ignore new local DB files.
+legal_sim/chroma_db/
